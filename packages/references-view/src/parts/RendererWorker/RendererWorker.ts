@@ -7,6 +7,9 @@ export const getActiveEditorId = (applicationId?: string): Promise<number> => Re
 
 export const getActiveUri = (applicationId?: string): Promise<string> => RendererWorker.invoke('GetActiveEditor.getActiveUri', applicationId)
 
+export const getOpenTextDocument = (uri: string, applicationId?: string): Promise<{ readonly text: string } | undefined> =>
+  RendererWorker.invoke('GetActiveEditor.getOpenTextDocument', uri, applicationId)
+
 export const getIcons = (requests: readonly unknown[]): Promise<readonly string[]> => RendererWorker.getIcons(requests)
 
 export const openUri = (uri: string, focus?: boolean, options?: unknown, applicationId?: string): Promise<void> => {

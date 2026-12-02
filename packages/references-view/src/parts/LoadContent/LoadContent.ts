@@ -2,6 +2,7 @@ import type { ReferencesState } from '../ReferencesState/ReferencesState.ts'
 import * as FileSystem from '../FileSystem/FileSystem.ts'
 import * as GetReferencesMessage from '../GetReferencesMessage/GetReferencesMessage.ts'
 import * as LocationStrings from '../LocationStrings/LocationsStrings.ts'
+import * as RendererWorker from '../RendererWorker/RendererWorker.ts'
 import { restoreState } from '../RestoreState/RestoreState.ts'
 import { getAndUpdateReferences, updateImplementations, updateReferences } from '../UpdateReferences/UpdateReferences.ts'
 
@@ -25,12 +26,14 @@ export const loadContent = async (
   }
   try {
     const { languageId, offset, position, uri } = restoreState(savedState)
-    if (uri && !isMemory(uri)) {
+    const fileReferences = locationType === 'fileReferences'
+    if (uri && (fileReferences || !isMemory(uri))) {
       if (GetReferencesMessage.getUnsupportedUriMessage(uri)) {
-        return updateReferences(state, uri, languageId, '', offset, position)
+        return updateReferences(state, uri, languageId, '', offset, position, fileReferences)
       }
-      const text = await FileSystem.readFile(uri, applicationId)
-      return await updateReferences(state, uri, languageId, text, offset, position)
+      const document = fileReferences ? await RendererWorker.getOpenTextDocument(uri, applicationId) : undefined
+      const text = document?.text ?? (await FileSystem.readFile(uri, applicationId))
+      return await updateReferences(state, uri, languageId, text, offset, position, fileReferences)
     }
     return await getAndUpdateReferences(state)
   } catch (error) {

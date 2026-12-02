@@ -547,3 +547,47 @@ test('loadContent - reports when there is no active editor', async () => {
     message: 'No Editor found',
   })
 })
+
+test('loads file references for the requested tab and current buffer without a cursor or definition lookup', async () => {
+  const uri = 'file:///workspace/target.ts'
+  const consumer = 'file:///workspace/consumer.ts'
+  const text = 'export const unsavedValue = 1'
+  const reference = { endColumnIndex: 45, endRowIndex: 0, startColumnIndex: 32, startRowIndex: 0, uri: consumer }
+  const invocations: unknown[] = []
+  const mockRpc = MockRpc.create({
+    commandMap: {},
+    invoke: (method: string, ...args: readonly unknown[]) => {
+      switch (method) {
+        case 'Extensions.activateByEvent':
+          invocations.push([method, args[0]])
+          return {}
+        case 'Extensions.executeLanguageProvider':
+          invocations.push([method, ...args])
+          return { found: true, result: [reference] }
+        case 'FileSystem.readFile':
+          invocations.push([method, args[0]])
+          return "import { unsavedValue } from './target.ts'"
+        case 'GetActiveEditor.getOpenTextDocument':
+          invocations.push([method, args[0]])
+          return { text }
+        case 'IconTheme.getIcons':
+          return []
+        default:
+          throw new Error(`unexpected method ${method}`)
+      }
+    },
+  })
+  RendererWorker.set(mockRpc)
+  ExtensionManagementWorker.set(mockRpc)
+
+  const result = await LoadContent.loadContent(createDefaultState(1), { language: 'typescript', uri }, 'fileReferences')
+
+  expect(invocations).toEqual([
+    ['GetActiveEditor.getOpenTextDocument', uri],
+    ['Extensions.activateByEvent', 'onFileReferences:typescript'],
+    ['Extensions.executeLanguageProvider', 'file reference', 'provideFileReferences', { languageId: 'typescript', text, uri }],
+    ['FileSystem.readFile', consumer],
+  ])
+  expect(result.message).toBe('1 result in 1 file')
+  expect(result.references).toEqual([{ ...reference, lineText: "import { unsavedValue } from './target.ts'" }])
+})

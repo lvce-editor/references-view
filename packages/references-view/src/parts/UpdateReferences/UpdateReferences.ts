@@ -15,6 +15,7 @@ export const updateReferences = async (
   text: string,
   offset: number,
   position: any,
+  fileReferences = false,
 ): Promise<ReferencesState> => {
   const { applicationId } = state
   const unsupportedUriMessage = GetReferencesMessage.getUnsupportedUriMessage(uri)
@@ -31,7 +32,9 @@ export const updateReferences = async (
     }
   }
   const { assetDir, platform } = state
-  const providerResult = await References.getReferences2(uri, languageId, text, offset, position, assetDir, platform, applicationId)
+  const providerResult = fileReferences
+    ? await References.getFileReferences(uri, languageId, text, assetDir, platform, applicationId)
+    : await References.getReferences2(uri, languageId, text, offset, position, assetDir, platform, applicationId)
   const { references } = providerResult
   const icons = await requestFileIcons(references)
   const collapsedUris: readonly string[] = []

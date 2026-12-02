@@ -1,4 +1,6 @@
 import type { Reference } from '../Reference/Reference.ts'
+import * as Assert from '../Assert/Assert.ts'
+import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 import * as ExtensionManagementReference from '../ExtensionManagementReference/ExtensionManagementReference.ts'
 import * as GetReferencesWithPreview from '../GetReferencesWithPreview/GetReferencesWithPreview.ts'
 
@@ -22,5 +24,33 @@ export const getReferences2 = async (
   return {
     found: providerResult.found,
     references,
+  }
+}
+
+export const getFileReferences = async (
+  uri: string,
+  languageId: string,
+  text: string,
+  assetDir: string,
+  platform: number,
+  applicationId?: string,
+): Promise<ReferencesResult> => {
+  const { found, result } = await ExecuteProvider.executeProvider({
+    applicationId,
+    assetDir,
+    event: `onFileReferences:${languageId}`,
+    kind: 'file reference',
+    method: 'provideFileReferences',
+    params: [],
+    platform,
+    textDocument: { languageId, text, uri },
+  })
+  if (!found) {
+    return { found, references: [] }
+  }
+  Assert.array(result)
+  return {
+    found,
+    references: await GetReferencesWithPreview.getReferencesWithPreview(result as readonly any[], applicationId),
   }
 }
