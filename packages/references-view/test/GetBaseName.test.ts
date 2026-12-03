@@ -7,7 +7,8 @@ test('getName returns empty string for empty uri', () => {
 })
 
 test('getName returns empty string for falsy uri', () => {
-  const result = GetName.getBaseName(null as any)
+  // @ts-expect-error Verify callers without TypeScript can pass a null URI.
+  const result = GetName.getBaseName(null)
   expect(result).toBe('')
 })
 

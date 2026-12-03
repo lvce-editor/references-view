@@ -1,9 +1,10 @@
+import type { Reference } from '../Reference/Reference.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 
 export interface ReferenceProviderResult {
   readonly found: boolean
-  readonly references: readonly any[]
+  readonly references: readonly Reference[]
 }
 
 interface DefinitionLocation {
@@ -45,7 +46,7 @@ const toReference = (
   }
 }
 
-const isSameReference = (reference: any, definition: ReturnType<typeof toReference>): boolean => {
+const isSameReference = (reference: Reference, definition: ReturnType<typeof toReference>): boolean => {
   if (reference.uri !== definition.uri) return false
   if (typeof reference.startOffset === 'number' && typeof reference.endOffset === 'number') {
     return reference.startOffset === definition.startOffset && reference.endOffset === definition.endOffset
@@ -63,7 +64,7 @@ export const executeReferenceProvider2 = async (
   languageId: string,
   text: string,
   offset: number,
-  position: any,
+  position: unknown,
   assetDir: string,
   platform: number,
   applicationId?: string,
@@ -81,11 +82,11 @@ export const executeReferenceProvider2 = async (
       uri,
     },
   })
-  const providerReferences: readonly any[] = []
+  const providerReferences: readonly Reference[] = []
   let references = providerReferences
   if (providerResult.found) {
     Assert.array(providerResult.result)
-    references = providerResult.result as readonly any[]
+    references = providerResult.result as readonly Reference[]
   }
   const definitionResult = await ExecuteProvider.executeProvider({
     applicationId,

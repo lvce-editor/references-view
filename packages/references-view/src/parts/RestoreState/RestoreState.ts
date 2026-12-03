@@ -8,7 +8,7 @@ export interface RestoredState {
   readonly focusedIndex: number
   readonly languageId: string
   readonly offset: number
-  readonly position: any
+  readonly position: object | null
   readonly uri: string
 }
 

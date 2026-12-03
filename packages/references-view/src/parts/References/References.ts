@@ -14,7 +14,7 @@ export const getReferences2 = async (
   languageId: string,
   text: string,
   offset: number,
-  position: any,
+  position: unknown,
   assetDir: string,
   platform: number,
   applicationId?: string,
@@ -51,6 +51,6 @@ export const getFileReferences = async (
   Assert.array(result)
   return {
     found,
-    references: await GetReferencesWithPreview.getReferencesWithPreview(result as readonly any[], applicationId),
+    references: await GetReferencesWithPreview.getReferencesWithPreview(result as readonly Reference[], applicationId),
   }
 }

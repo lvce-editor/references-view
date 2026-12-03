@@ -1,1 +1,1 @@
-export type IViewletCommand = readonly [string, ...any[]]
+export type IViewletCommand = readonly [string, ...unknown[]]

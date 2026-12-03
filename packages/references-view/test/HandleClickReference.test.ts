@@ -9,26 +9,7 @@ test('handleClickReference with valid numeric string', async () => {
   expect(result).toBeDefined()
 })
 
-test('handleClickReference with invalid string returns original state', async () => {
-  const state: ReferencesState = createDefaultState()
-  const result = await handleClickReference(state, 'invalid')
-  expect(result).toBe(state)
-})
-
-test('handleClickReference with empty string returns original state', async () => {
-  const state: ReferencesState = createDefaultState()
-  const result = await handleClickReference(state, '')
-  expect(result).toBe(state)
-})
-
-test('handleClickReference with negative index string', async () => {
-  const state: ReferencesState = createDefaultState()
-  const result = await handleClickReference(state, '-1')
-  expect(result).toBe(state)
-})
-
-test('handleClickReference with out of bounds index string', async () => {
-  const state: ReferencesState = createDefaultState()
-  const result = await handleClickReference(state, '999')
-  expect(result).toBe(state)
+test.each(['invalid', '', '-1', '999'])('handleClickReference preserves state for index %j', async (index) => {
+  const state = createDefaultState()
+  await expect(handleClickReference(state, index)).resolves.toBe(state)
 })
