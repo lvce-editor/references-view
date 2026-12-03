@@ -1,7 +1,7 @@
 import { KeyCode } from '@lvce-editor/virtual-dom-worker'
 import * as WhenExpression from '../WhenExpression/WhenExpression.ts'
 
-export const getKeyBindings = (): readonly any[] => {
+export const getKeyBindings = (): readonly { readonly command: string; readonly key: number; readonly when: number }[] => {
   return [
     {
       command: 'References.focusNext',

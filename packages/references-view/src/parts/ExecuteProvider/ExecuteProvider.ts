@@ -19,7 +19,7 @@ export const executeProvider = async ({
   event: string
   kind?: string
   method: string
-  params: readonly any[]
+  params: readonly unknown[]
   platform: number
   assetDir: string
   textDocument: {

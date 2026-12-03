@@ -6,7 +6,7 @@ export const createEditorWorkerRpc = async (): Promise<Rpc> => {
   try {
     const rpc = await LazyTransferMessagePortRpcParent.create({
       commandMap: {},
-      send: (port: any) => SendMessagePortToEditorWorker.sendMessagePortToEditorWorker(port, 0),
+      send: (port) => SendMessagePortToEditorWorker.sendMessagePortToEditorWorker(port, 0),
     })
     return rpc
   } catch (error) {

@@ -1,14 +1,7 @@
 import * as Assert from '../Assert/Assert.ts'
 
-export const getUniqueObjectCount = (objects: readonly any[], key: string): number => {
+export const getUniqueObjectCount = <T, K extends keyof T & string>(objects: readonly Readonly<T>[], key: K): number => {
   Assert.array(objects)
   Assert.string(key)
-  const seen: any[] = []
-  for (const object of objects) {
-    const value = object[key]
-    if (!seen.includes(value)) {
-      seen.push(value)
-    }
-  }
-  return seen.length
+  return new Set(objects.map((object) => object[key])).size
 }

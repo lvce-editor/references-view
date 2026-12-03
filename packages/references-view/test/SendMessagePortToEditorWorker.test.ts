@@ -3,18 +3,22 @@ import { MockRpc } from '@lvce-editor/rpc'
 import * as RendererWorker from '../src/parts/RendererWorker/RendererWorker.ts'
 import * as SendMessagePortToEditorWorker from '../src/parts/SendMessagePortToEditorWorker/SendMessagePortToEditorWorker.ts'
 
+type Port = Parameters<typeof SendMessagePortToEditorWorker.sendMessagePortToEditorWorker>[0]
+
+declare const MessageChannel: new () => { readonly port1: Port; readonly port2: Port }
+
 test('sendMessagePortToEditorWorker sends port to editor worker', async () => {
   const invoke = jest.fn()
   const invokeAndTransfer = jest.fn()
   const mockRpc = MockRpc.create({
-    invoke: (method: string): any => {
+    invoke: (method: string): unknown => {
       invoke(method)
       if (method === 'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker') {
         return
       }
       throw new Error(`unexpected method ${method}`)
     },
-    invokeAndTransfer: (method: string, port: unknown, command: string, rpcId: unknown): any => {
+    invokeAndTransfer: (method: string, port: unknown, command: string, rpcId: unknown): unknown => {
       invokeAndTransfer(method, port, command, rpcId)
       if (method === 'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker') {
         return
@@ -23,9 +27,13 @@ test('sendMessagePortToEditorWorker sends port to editor worker', async () => {
     },
   })
   RendererWorker.set(mockRpc)
-  // @ts-ignore
-  const { port2 } = new MessageChannel()
-  await SendMessagePortToEditorWorker.sendMessagePortToEditorWorker(port2, 0)
+  const { port1, port2 } = new MessageChannel()
+  try {
+    await SendMessagePortToEditorWorker.sendMessagePortToEditorWorker(port2, 0)
+  } finally {
+    port1.close()
+    port2.close()
+  }
 
   expect(invoke).toHaveBeenCalledTimes(0)
   expect(invokeAndTransfer).toHaveBeenCalledTimes(1)

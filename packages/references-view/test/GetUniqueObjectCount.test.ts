@@ -7,5 +7,6 @@ test('getUniqueObjectCount should count unique values by key', () => {
 })
 
 test('getUniqueObjectCount should return 0 for empty array', () => {
-  expect(GetUniqueObjectCount.getUniqueObjectCount([], 'id')).toBe(0)
+  const entries: readonly { readonly id: number }[] = []
+  expect(GetUniqueObjectCount.getUniqueObjectCount(entries, 'id')).toBe(0)
 })

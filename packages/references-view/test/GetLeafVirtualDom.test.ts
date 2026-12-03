@@ -112,7 +112,8 @@ test('getLeafVirtualDom with null lineText', () => {
     endOffset: 0,
     icon: 'file-icon.png',
     index: 2,
-    lineText: null as any,
+    // @ts-expect-error Older serialized locations can contain a null line.
+    lineText: null,
     name: 'test.ts',
     posInSet: 1,
     setSize: 1,

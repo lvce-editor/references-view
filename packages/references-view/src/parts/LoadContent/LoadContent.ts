@@ -1,3 +1,4 @@
+import type { Reference } from '../Reference/Reference.ts'
 import type { ReferencesState } from '../ReferencesState/ReferencesState.ts'
 import * as FileSystem from '../FileSystem/FileSystem.ts'
 import * as GetReferencesMessage from '../GetReferencesMessage/GetReferencesMessage.ts'
@@ -18,7 +19,7 @@ export const loadContent = async (
   state: ReferencesState,
   savedState: unknown,
   locationType = 'references',
-  implementations: readonly any[] = [],
+  implementations: readonly Reference[] = [],
 ): Promise<ReferencesState> => {
   const { applicationId } = state
   if (locationType === 'implementations') {

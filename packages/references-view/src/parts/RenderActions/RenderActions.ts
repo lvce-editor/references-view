@@ -1,11 +1,13 @@
 import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import type { ViewletAction } from '../ViewletAction/ViewletAction.ts'
+import type { VirtualDomNode } from '../VirtualDomNode/VirtualDomNode.ts'
 import * as ActionType from '../ActionType/ActionType.ts'
 import { getActionButtonVirtualDom } from '../GetActionButtonVirtualDom/GetActionButtonVirtualDom.ts'
 import * as Icon from '../Icon/Icon.ts'
 import * as ViewletReferencesStrings from '../LocationStrings/LocationsStrings.ts'
 import * as ReferencesStates from '../ReferencesStates/ReferencesStates.ts'
 
-const getActionButtons = (editorFound: boolean): readonly any[] => {
+const getActionButtons = (editorFound: boolean): readonly ViewletAction[] => {
   return [
     {
       command: 'refresh',
@@ -31,7 +33,7 @@ const getActionButtons = (editorFound: boolean): readonly any[] => {
   ]
 }
 
-export const renderActions = (uid: number): readonly any[] => {
+export const renderActions = (uid: number): readonly VirtualDomNode[] => {
   const { newState } = ReferencesStates.get(uid)
   const buttons = getActionButtons(newState.editorFound)
 

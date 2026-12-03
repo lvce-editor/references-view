@@ -1,3 +1,4 @@
+import type { Reference } from '../Reference/Reference.ts'
 import type { ReferencesState } from '../ReferencesState/ReferencesState.ts'
 import * as EditorWorker from '../EditorWorker/EditorWorker.ts'
 import * as GetDisplayReferences from '../GetDisplayReferences/GetDisplayReferences.ts'
@@ -14,7 +15,7 @@ export const updateReferences = async (
   languageId: string,
   text: string,
   offset: number,
-  position: any,
+  position: unknown,
   fileReferences = false,
 ): Promise<ReferencesState> => {
   const { applicationId } = state
@@ -54,7 +55,7 @@ export const updateReferences = async (
   }
 }
 
-export const updateImplementations = async (state: ReferencesState, implementations: readonly any[]): Promise<ReferencesState> => {
+export const updateImplementations = async (state: ReferencesState, implementations: readonly Reference[]): Promise<ReferencesState> => {
   const icons = await requestFileIcons(implementations)
   const collapsedUris: readonly string[] = []
   const displayReferences = GetDisplayReferences.getDisplayReferences(implementations, icons, collapsedUris)
