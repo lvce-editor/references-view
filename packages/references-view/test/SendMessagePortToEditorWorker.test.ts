@@ -1,7 +1,7 @@
 import { expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as RendererWorker from '../src/parts/RendererWorker/RendererWorker.ts'
 import * as SendMessagePortToEditorWorker from '../src/parts/SendMessagePortToEditorWorker/SendMessagePortToEditorWorker.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 type Port = Parameters<typeof SendMessagePortToEditorWorker.sendMessagePortToEditorWorker>[0]
 
@@ -10,7 +10,7 @@ declare const MessageChannel: new () => { readonly port1: Port; readonly port2: 
 test('sendMessagePortToEditorWorker sends port to editor worker', async () => {
   const invoke = jest.fn()
   const invokeAndTransfer = jest.fn()
-  const mockRpc = MockRpc.create({
+  const mockRpc = createTestRpc({
     invoke: (method: string): unknown => {
       invoke(method)
       if (method === 'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker') {

@@ -1,14 +1,13 @@
 import { test, expect, jest } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import type { DisplayReference } from '../src/parts/DisplayReference/DisplayReference.ts'
 import type { ReferencesState } from '../src/parts/ReferencesState/ReferencesState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as RendererWorker from '../src/parts/RendererWorker/RendererWorker.ts'
 import { selectIndexLead } from '../src/parts/SelectIndexLead/SelectIndexLead.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('selectIndexLead should update focusedIndex', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'FileSystem.readDirWithFileTypes') {
         return []
@@ -45,8 +44,7 @@ test('selectIndexLead should update focusedIndex', async () => {
 })
 
 test('selectIndexLead should preserve other state properties', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'FileSystem.readDirWithFileTypes') {
         return []
@@ -109,8 +107,7 @@ test('selectIndexLead ignores a leaf without a corresponding reference', async (
 
 test('selectIndexLead opens and selects the reference in its originating application', async () => {
   const invoke = jest.fn()
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: readonly unknown[]) => {
       invoke(method, ...args)
       return undefined
