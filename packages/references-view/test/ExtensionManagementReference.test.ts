@@ -1,12 +1,11 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as ExtensionManagementReference from '../src/parts/ExtensionManagementReference/ExtensionManagementReference.ts'
 import * as ExtensionManagementWorker from '../src/parts/ExtensionManagementWorker/ExtensionManagementWorker.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('executeReferenceProvider2 includes the definition when querying references', async () => {
   const invocations: unknown[] = []
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...params: readonly unknown[]) => {
       invocations.push([method, ...params])
       if (method === 'Extensions.activateByEvent') {
@@ -80,8 +79,7 @@ test('executeReferenceProvider2 includes the definition when querying references
 })
 
 test('executeReferenceProvider2 reports when no isolated provider is found', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Extensions.activateByEvent') {
         return {
@@ -106,8 +104,7 @@ test('executeReferenceProvider2 reports when no isolated provider is found', asy
 })
 
 test('executeReferenceProvider2 uses a definition when no reference provider exists', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...params: readonly unknown[]) => {
       if (method === 'Extensions.activateByEvent') {
         return {
@@ -147,8 +144,7 @@ test('executeReferenceProvider2 uses a definition when no reference provider exi
 
 test('executeReferenceProvider2 invokes providers in the originating application', async () => {
   const invocations: unknown[] = []
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...params: readonly unknown[]) => {
       invocations.push([method, ...params])
       if (method !== 'Extensions.invokeForApplication') throw new Error(`unexpected method ${method}`)
@@ -189,8 +185,7 @@ test('executeReferenceProvider2 invokes providers in the originating application
 })
 
 test('executeReferenceProvider2 preserves references when the definition is unavailable', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...params: readonly unknown[]) => {
       if (method === 'Extensions.activateByEvent') {
         return {
@@ -214,8 +209,7 @@ test('executeReferenceProvider2 preserves references when the definition is unav
 })
 
 test('executeReferenceProvider2 propagates activation errors', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Extensions.activateByEvent') {
         return {

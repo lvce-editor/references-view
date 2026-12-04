@@ -1,12 +1,11 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as GetReferencesWithPreview from '../src/parts/GetReferencesWithPreview/GetReferencesWithPreview.ts'
 import * as RendererWorker from '../src/parts/RendererWorker/RendererWorker.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('getReferencesWithPreview reads result files in the originating application', async () => {
   const calls: unknown[][] = []
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: readonly unknown[]) => {
       calls.push([method, ...args])
       return 'let color = blue'

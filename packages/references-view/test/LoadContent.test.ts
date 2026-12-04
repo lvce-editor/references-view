@@ -1,11 +1,11 @@
 import { test, expect } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import type { ReferencesState } from '../src/parts/ReferencesState/ReferencesState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as EditorWorker from '../src/parts/EditorWorker/EditorWorker.ts'
 import * as ExtensionManagementWorker from '../src/parts/ExtensionManagementWorker/ExtensionManagementWorker.ts'
 import * as LoadContent from '../src/parts/LoadContent/LoadContent.ts'
 import * as RendererWorker from '../src/parts/RendererWorker/RendererWorker.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('loadContent - loads references and updates state', async () => {
   const mockReferences: readonly {
@@ -16,8 +16,7 @@ test('loadContent - loads references and updates state', async () => {
     { range: { end: { character: 15, line: 5 }, start: { character: 0, line: 5 } }, uri: 'file:///test2.ts' },
   ]
 
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, kind: string) => {
       if (method === 'Extensions.activateByEvent') {
         return { error: undefined, hasActivatedExtensions: true }
@@ -101,8 +100,7 @@ test('loadContent - loads references and updates state', async () => {
 })
 
 test('loadContent - handles empty references', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, kind: string) => {
       if (method === 'Extensions.activateByEvent') {
         return { error: undefined, hasActivatedExtensions: true }
@@ -157,8 +155,7 @@ test('loadContent - handles empty references', async () => {
 })
 
 test('loadContent - reports no implementations when none are provided', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'IconTheme.getIcons') {
         return []
@@ -179,8 +176,7 @@ test('loadContent - reports no implementations when none are provided', async ()
 })
 
 test('loadContent - displays implementation provider results', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'IconTheme.getIcons') {
         return ['typescript-icon']
@@ -212,8 +208,7 @@ test('loadContent - displays implementation provider results', async () => {
 })
 
 test('loadContent - explains when no reference provider is registered', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Extensions.activateByEvent') {
         return { error: undefined, hasActivatedExtensions: false }
@@ -263,8 +258,7 @@ test('loadContent - explains when no reference provider is registered', async ()
 })
 
 test('loadContent - explains a legacy no reference provider error', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Extensions.activateByEvent') {
         return {
@@ -309,8 +303,7 @@ test('loadContent - explains a legacy no reference provider error', async () => 
 })
 
 test('loadContent - preserves other provider errors', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Extensions.activateByEvent') {
         return {
@@ -355,8 +348,7 @@ test('loadContent - preserves existing state properties', async () => {
     readonly range: { readonly start: { readonly line: number; readonly character: number }; readonly end: { readonly line: number; readonly character: number } }
   }[] = [{ range: { end: { character: 5, line: 1 }, start: { character: 0, line: 1 } }, uri: 'file:///test.ts' }]
 
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, kind: string) => {
       if (method === 'Extensions.activateByEvent') {
         return { error: undefined, hasActivatedExtensions: true }
@@ -426,8 +418,7 @@ test('loadContent - preserves existing state properties', async () => {
 })
 
 test('loadContent - restores references for a saved file', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, kind: string) => {
       if (method === 'Extensions.activateByEvent') {
         return { error: undefined, hasActivatedExtensions: true }
@@ -469,8 +460,7 @@ test('loadContent - restores references for a saved file', async () => {
 })
 
 test('loadContent - explains unsupported builtin views without reading or requesting references', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       throw new Error(`unexpected method ${method}`)
     },
@@ -501,8 +491,7 @@ test('loadContent - explains unsupported builtin views without reading or reques
 })
 
 test('loadContent - uses the active builtin URI when there is no text editor', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'GetActiveEditor.getActiveEditorId') {
         return -1
@@ -528,8 +517,7 @@ test('loadContent - uses the active builtin URI when there is no text editor', a
 })
 
 test('loadContent - reports when there is no active editor', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'GetActiveEditor.getActiveEditorId') {
         return -1
@@ -554,8 +542,7 @@ test('loads file references for the requested tab and current buffer without a c
   const text = 'export const unsavedValue = 1'
   const reference = { endColumnIndex: 45, endRowIndex: 0, startColumnIndex: 32, startRowIndex: 0, uri: consumer }
   const invocations: unknown[] = []
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: readonly unknown[]) => {
       switch (method) {
         case 'Extensions.activateByEvent':
