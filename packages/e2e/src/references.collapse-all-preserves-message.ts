@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'references.collapse-all-preserves-message'
 
-export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, References }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.reference-provider-advanced').toString()
   await Extension.addWebExtension(url)
@@ -16,7 +16,8 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   await expect(items).toHaveCount(4)
 
   // act
-  await References.collapseAll()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('References.collapseAll')
 
   // assert
   const message = Locator('.LocationsMessage')

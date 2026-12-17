@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'references.collapse-all'
 
-export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, References }) => {
+export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.reference-provider-basic').toString()
   await Extension.addWebExtension(url)
@@ -33,7 +33,8 @@ add(1,2)
   await expect(referenceItemTwo).toHaveText(`import { add } from './add.xyz'`)
 
   // act
-  await References.collapseAll()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('References.collapseAll')
 
   // assert
   await expect(referenceItems).toHaveCount(1)
