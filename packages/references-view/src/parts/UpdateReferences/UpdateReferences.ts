@@ -41,8 +41,11 @@ export const updateReferences = async (
   const collapsedUris: readonly string[] = []
   const displayReferences = GetDisplayReferences.getDisplayReferences(references, icons, collapsedUris)
   const fileCount = GetReferencesFileCount.getFileCount(references)
-  const message = providerResult.found ? GetReferencesMessage.getMessage(references.length, fileCount) : LocationStrings.noReferenceProviderRegistered()
+  const message = providerResult.found
+    ? GetReferencesMessage.getMessage(references.length, fileCount)
+    : LocationStrings.noReferenceProviderRegistered()
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     displayReferences,
     editorFound: true,
@@ -60,8 +63,10 @@ export const updateImplementations = async (state: ReferencesState, implementati
   const collapsedUris: readonly string[] = []
   const displayReferences = GetDisplayReferences.getDisplayReferences(implementations, icons, collapsedUris)
   const fileCount = GetReferencesFileCount.getFileCount(implementations)
-  const message = implementations.length === 0 ? LocationStrings.noImplementationsFound() : GetReferencesMessage.getMessage(implementations.length, fileCount)
+  const message =
+    implementations.length === 0 ? LocationStrings.noImplementationsFound() : GetReferencesMessage.getMessage(implementations.length, fileCount)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     displayReferences,
     editorFound: true,
@@ -87,6 +92,7 @@ export const getAndUpdateReferences = async (state: ReferencesState): Promise<Re
       return updateReferences(state, uri, '', '', 0, { columnIndex: 0, rowIndex: 0 })
     }
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
       ...state,
       editorFound: false,
       initial: false,

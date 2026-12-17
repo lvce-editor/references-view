@@ -15,6 +15,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await expect(items).toHaveCount(2)
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('References.clear')
 
   // assert

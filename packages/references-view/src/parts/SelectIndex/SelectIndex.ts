@@ -17,7 +17,7 @@ export const selectIndex = async (state: ReferencesState, index: number): Promis
     case LocationType.Expanded:
       return selectIndexExpanded(state, index)
     case LocationType.Leaf:
-      return await selectIndexLead(state, index)
+      return selectIndexLead(state, index)
     default:
       return state
   }

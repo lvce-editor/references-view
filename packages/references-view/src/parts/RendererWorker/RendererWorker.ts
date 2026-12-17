@@ -3,7 +3,8 @@ import { RendererWorker } from '@lvce-editor/rpc-registry'
 
 type RendererMessagePort = Parameters<typeof RendererWorker.sendMessagePortToEditorWorker>[0]
 
-export const getActiveEditorId = (applicationId?: string): Promise<number> => RendererWorker.invoke('GetActiveEditor.getActiveEditorId', applicationId)
+export const getActiveEditorId = (applicationId?: string): Promise<number> =>
+  RendererWorker.invoke('GetActiveEditor.getActiveEditorId', applicationId)
 
 export const getActiveUri = (applicationId?: string): Promise<string> => RendererWorker.invoke('GetActiveEditor.getActiveUri', applicationId)
 
@@ -33,7 +34,8 @@ export const setSelections = (selections: readonly number[], applicationId?: str
   return RendererWorker.invoke('GetActiveEditor.setSelections', selections)
 }
 
-export const sendMessagePortToEditorWorker = (port: RendererMessagePort, rpcId: number): Promise<void> => RendererWorker.sendMessagePortToEditorWorker(port, rpcId)
+export const sendMessagePortToEditorWorker = (port: RendererMessagePort, rpcId: number): Promise<void> =>
+  RendererWorker.sendMessagePortToEditorWorker(port, rpcId)
 
 export const set = (rpc: Rpc): void => {
   RendererWorker.set(rpc)

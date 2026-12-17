@@ -30,7 +30,7 @@ export const loadContent = async (
     const fileReferences = locationType === 'fileReferences'
     if (uri && (fileReferences || !isMemory(uri))) {
       if (GetReferencesMessage.getUnsupportedUriMessage(uri)) {
-        return updateReferences(state, uri, languageId, '', offset, position, fileReferences)
+        return await updateReferences(state, uri, languageId, '', offset, position, fileReferences)
       }
       const document = fileReferences ? await RendererWorker.getOpenTextDocument(uri, applicationId) : undefined
       const text = document?.text ?? (await FileSystem.readFile(uri, applicationId))

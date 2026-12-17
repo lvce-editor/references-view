@@ -39,7 +39,15 @@ test('executeReferenceProvider2 includes the definition when querying references
     columnIndex: 2,
     rowIndex: 1,
   }
-  const result = await ExtensionManagementReference.executeReferenceProvider2('file:///test.ts', 'typescript', 'const value = 1', 42, position, '/assets', 2)
+  const result = await ExtensionManagementReference.executeReferenceProvider2(
+    'file:///test.ts',
+    'typescript',
+    'const value = 1',
+    42,
+    position,
+    '/assets',
+    2,
+  )
 
   expect(invocations).toEqual([
     ['Extensions.activateByEvent', 'onReferences:typescript', '/assets', 2],
@@ -161,7 +169,9 @@ test('executeReferenceProvider2 invokes providers in the originating application
   })
   ExtensionManagementWorker.set(mockRpc)
 
-  await expect(ExtensionManagementReference.executeReferenceProvider2('memfs:///example.txt', 'plaintext', 'let x', 0, {}, '/assets', 2, 'preview')).resolves.toEqual({
+  await expect(
+    ExtensionManagementReference.executeReferenceProvider2('memfs:///example.txt', 'plaintext', 'let x', 0, {}, '/assets', 2, 'preview'),
+  ).resolves.toEqual({
     found: true,
     references: [
       {

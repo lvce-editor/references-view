@@ -33,6 +33,7 @@ add(1,2)
   await expect(referenceItemTwo).toHaveText(`import { add } from './add.xyz'`)
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('References.clear')
 
   // assert
