@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { diffTree } from '@lvce-editor/virtual-dom-worker'
 import type { ReferencesState } from '../src/parts/ReferencesState/ReferencesState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -7,6 +7,10 @@ import * as LocationType from '../src/parts/LocationType/LocationType.ts'
 import * as ReferencesStates from '../src/parts/ReferencesStates/ReferencesStates.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
 import * as RenderItems from '../src/parts/RenderItems/RenderItems.ts'
+
+beforeEach(() => {
+  ReferencesStates.clear()
+})
 
 test('render2 mounts the initial dom', () => {
   const uid = 41

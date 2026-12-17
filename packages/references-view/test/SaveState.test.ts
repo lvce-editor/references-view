@@ -1,9 +1,13 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { ReferencesState } from '../src/parts/ReferencesState/ReferencesState.ts'
 import type { SavedState } from '../src/parts/SavedState/SavedState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ReferencesStates from '../src/parts/ReferencesStates/ReferencesStates.ts'
 import { saveState } from '../src/parts/SaveState/SaveState.ts'
+
+beforeEach(() => {
+  ReferencesStates.clear()
+})
 
 test('saveState should return SavedState with message and focusedIndex from ReferencesState', () => {
   const id = 1

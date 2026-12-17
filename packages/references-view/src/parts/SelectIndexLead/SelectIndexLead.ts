@@ -1,3 +1,4 @@
+import type { Reference } from '../Reference/Reference.ts'
 import type { ReferencesState } from '../ReferencesState/ReferencesState.ts'
 import * as LocationType from '../LocationType/LocationType.ts'
 import { openUri, setSelections } from '../RendererWorker/RendererWorker.ts'
@@ -10,7 +11,8 @@ export const selectIndexLead = async (state: ReferencesState, index: number): Pr
       referenceIndex++
     }
   }
-  const reference = references[referenceIndex]
+  // referenceIndex stays -1 when no leaf precedes the index
+  const reference = references[referenceIndex] as Reference | undefined
   if (!reference) {
     return state
   }
@@ -25,6 +27,7 @@ export const selectIndexLead = async (state: ReferencesState, index: number): Pr
     await setSelections([startRowIndex, startColumnIndex, endRowIndex, endColumnIndex], applicationId)
   }
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     focusedIndex: index,
   }
