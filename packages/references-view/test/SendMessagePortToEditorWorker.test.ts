@@ -37,5 +37,10 @@ test('sendMessagePortToEditorWorker sends port to editor worker', async () => {
 
   expect(invoke).toHaveBeenCalledTimes(0)
   expect(invokeAndTransfer).toHaveBeenCalledTimes(1)
-  expect(invokeAndTransfer).toHaveBeenCalledWith('SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker', port2, 'HandleMessagePort.handleMessagePort', 0)
+  expect(invokeAndTransfer).toHaveBeenCalledWith(
+    'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker',
+    port2,
+    'HandleMessagePort.handleMessagePort',
+    0,
+  )
 })

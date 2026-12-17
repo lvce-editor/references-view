@@ -41,7 +41,9 @@ export const updateReferences = async (
   const collapsedUris: readonly string[] = []
   const displayReferences = GetDisplayReferences.getDisplayReferences(references, icons, collapsedUris)
   const fileCount = GetReferencesFileCount.getFileCount(references)
-  const message = providerResult.found ? GetReferencesMessage.getMessage(references.length, fileCount) : LocationStrings.noReferenceProviderRegistered()
+  const message = providerResult.found
+    ? GetReferencesMessage.getMessage(references.length, fileCount)
+    : LocationStrings.noReferenceProviderRegistered()
   return {
     ...state,
     displayReferences,
@@ -60,7 +62,8 @@ export const updateImplementations = async (state: ReferencesState, implementati
   const collapsedUris: readonly string[] = []
   const displayReferences = GetDisplayReferences.getDisplayReferences(implementations, icons, collapsedUris)
   const fileCount = GetReferencesFileCount.getFileCount(implementations)
-  const message = implementations.length === 0 ? LocationStrings.noImplementationsFound() : GetReferencesMessage.getMessage(implementations.length, fileCount)
+  const message =
+    implementations.length === 0 ? LocationStrings.noImplementationsFound() : GetReferencesMessage.getMessage(implementations.length, fileCount)
   return {
     ...state,
     displayReferences,

@@ -6,5 +6,5 @@ export const handleClickReference = async (state: ReferencesState, dataIndex: st
   if (Number.isNaN(index)) {
     return state
   }
-  return await selectIndex(state, index)
+  return selectIndex(state, index)
 }

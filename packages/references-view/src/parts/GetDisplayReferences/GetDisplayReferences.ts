@@ -3,7 +3,11 @@ import type { Reference } from '../Reference/Reference.ts'
 import * as GetName from '../GetBaseName/GetBaseName.ts'
 import * as LocationType from '../LocationType/LocationType.ts'
 
-export const getDisplayReferences = (references: readonly Reference[], icons: readonly string[], collapsedUris: readonly string[]): readonly DisplayReference[] => {
+export const getDisplayReferences = (
+  references: readonly Reference[],
+  icons: readonly string[],
+  collapsedUris: readonly string[],
+): readonly DisplayReference[] => {
   const displayReferences: DisplayReference[] = []
   let currentUri = ''
   let outerPosInSet = 1

@@ -16,7 +16,12 @@ export const selectIndexLead = async (state: ReferencesState, index: number): Pr
   }
   await openUri(reference.uri, true, undefined, applicationId)
   const { endColumnIndex, endRowIndex, startColumnIndex, startRowIndex } = reference
-  if (typeof startRowIndex === 'number' && typeof startColumnIndex === 'number' && typeof endRowIndex === 'number' && typeof endColumnIndex === 'number') {
+  if (
+    typeof startRowIndex === 'number' &&
+    typeof startColumnIndex === 'number' &&
+    typeof endRowIndex === 'number' &&
+    typeof endColumnIndex === 'number'
+  ) {
     await setSelections([startRowIndex, startColumnIndex, endRowIndex, endColumnIndex], applicationId)
   }
   return {

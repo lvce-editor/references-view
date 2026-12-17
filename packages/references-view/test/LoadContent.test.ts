@@ -10,7 +10,10 @@ import { createTestRpc } from './CreateTestRpc.ts'
 test('loadContent - loads references and updates state', async () => {
   const mockReferences: readonly {
     readonly uri: string
-    readonly range: { readonly start: { readonly line: number; readonly character: number }; readonly end: { readonly line: number; readonly character: number } }
+    readonly range: {
+      readonly start: { readonly line: number; readonly character: number }
+      readonly end: { readonly line: number; readonly character: number }
+    }
   }[] = [
     { range: { end: { character: 10, line: 1 }, start: { character: 0, line: 1 } }, uri: 'file:///test1.ts' },
     { range: { end: { character: 15, line: 5 }, start: { character: 0, line: 5 } }, uri: 'file:///test2.ts' },
@@ -345,7 +348,10 @@ test('loadContent - preserves other provider errors', async () => {
 test('loadContent - preserves existing state properties', async () => {
   const mockReferences: readonly {
     readonly uri: string
-    readonly range: { readonly start: { readonly line: number; readonly character: number }; readonly end: { readonly line: number; readonly character: number } }
+    readonly range: {
+      readonly start: { readonly line: number; readonly character: number }
+      readonly end: { readonly line: number; readonly character: number }
+    }
   }[] = [{ range: { end: { character: 5, line: 1 }, start: { character: 0, line: 1 } }, uri: 'file:///test.ts' }]
 
   const mockRpc = createTestRpc({

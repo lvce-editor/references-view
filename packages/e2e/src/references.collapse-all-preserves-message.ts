@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'references.collapse-all-preserves-message'
 
-export const test: Test = async ({ Command, Editor, expect, Extension, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main, References }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.reference-provider-advanced').toString()
   await Extension.addWebExtension(url)
@@ -16,7 +16,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   await expect(items).toHaveCount(4)
 
   // act
-  await Command.execute('References.collapseAll')
+  await References.collapseAll()
 
   // assert
   const message = Locator('.LocationsMessage')
