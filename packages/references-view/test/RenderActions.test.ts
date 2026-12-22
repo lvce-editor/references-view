@@ -13,7 +13,7 @@ test('renderActions disables actions when no editor is found', () => {
   ReferencesStates.set(1, state, state)
   const actions = RenderActions.renderActions(1)
 
-  expect(actions.filter((node) => node.type === VirtualDomElements.Button).map((node) => node.disabled)).toEqual([true, true, true])
+  expect(actions.filter((node) => node.type === VirtualDomElements.Button).map((node) => node.disabled)).toStrictEqual([true, true, true])
 })
 
 test('renderActions enables actions when an editor is found', () => {
@@ -21,5 +21,5 @@ test('renderActions enables actions when an editor is found', () => {
   ReferencesStates.set(2, state, state)
   const actions = RenderActions.renderActions(2)
 
-  expect(actions.filter((node) => node.type === VirtualDomElements.Button).map((node) => node.disabled)).toEqual([false, false, false])
+  expect(actions.filter((node) => node.type === VirtualDomElements.Button).map((node) => node.disabled)).toStrictEqual([false, false, false])
 })

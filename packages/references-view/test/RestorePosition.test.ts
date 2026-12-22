@@ -15,8 +15,8 @@ test('restorePosition preserves a null position', () => {
 })
 
 test('restorePosition returns the default value for invalid input', () => {
-  expect(restorePosition(null)).toEqual({})
-  expect(restorePosition('invalid')).toEqual({})
-  expect(restorePosition({})).toEqual({})
-  expect(restorePosition({ position: 1 })).toEqual({})
+  expect(restorePosition(null)).toStrictEqual({})
+  expect(restorePosition('invalid')).toStrictEqual({})
+  expect(restorePosition({})).toStrictEqual({})
+  expect(restorePosition({ position: 1 })).toStrictEqual({})
 })

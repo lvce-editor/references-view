@@ -148,7 +148,7 @@ test('selectIndexLead opens and selects the reference in its originating applica
   const result = await selectIndexLead(newState, 0)
 
   expect(result.focusedIndex).toBe(0)
-  expect(invoke.mock.calls).toEqual([
+  expect(invoke.mock.calls).toStrictEqual([
     ['Application.execute', 'preview', 'Main.openUri', 'memfs:///preview/example.txt', true, undefined],
     ['Application.execute', 'preview', 'GetActiveEditor.setSelections', [0, 4, 0, 9]],
   ])

@@ -22,7 +22,7 @@ test('getCollapsedVirtualDom', () => {
 
   const result = GetCollapsedVirtualDom.getCollapsedVirtualDom(location)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       childCount: 1,

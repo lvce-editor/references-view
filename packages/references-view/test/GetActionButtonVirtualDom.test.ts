@@ -10,7 +10,7 @@ test('getActionButtonVirtualDom uses an empty icon when the action has no icon',
     type: 0,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.IconButton,

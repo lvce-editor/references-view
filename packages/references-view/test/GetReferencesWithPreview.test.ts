@@ -18,8 +18,8 @@ test('getReferencesWithPreview reads result files in the originating application
     'preview',
   )
 
-  expect(calls).toEqual([['Application.execute', 'preview', 'FileSystem.readFile', 'memfs:///preview/example.txt']])
-  expect(references).toEqual([
+  expect(calls).toStrictEqual([['Application.execute', 'preview', 'FileSystem.readFile', 'memfs:///preview/example.txt']])
+  expect(references).toStrictEqual([
     {
       endColumnIndex: 9,
       endRowIndex: 0,

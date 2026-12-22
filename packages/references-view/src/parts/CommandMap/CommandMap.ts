@@ -20,6 +20,7 @@ import * as RenderActions from '../RenderActions/RenderActions.ts'
 import * as RenderEventListeners from '../RenderEventListeners/RenderEventListeners.ts'
 import * as RestoreState from '../RestoreState/RestoreState.ts'
 import * as SaveState from '../SaveState/SaveState.ts'
+import * as SelectCurrent from '../SelectCurrent/SelectCurrent.ts'
 import * as SelectIndex from '../SelectIndex/SelectIndex.ts'
 
 export const commandMap = {
@@ -44,6 +45,7 @@ export const commandMap = {
   'References.renderEventListeners': RenderEventListeners.renderEventListeners,
   'References.restoreState': RestoreState.restoreState,
   'References.saveState': SaveState.saveState,
+  'References.selectCurrent': WrapCommand.wrapCommand(SelectCurrent.selectCurrent),
   'References.selectIndex': WrapCommand.wrapCommand(SelectIndex.selectIndex),
   'References.terminate': terminate,
 }

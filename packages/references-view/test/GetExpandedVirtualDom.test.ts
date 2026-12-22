@@ -22,7 +22,7 @@ test('getExpandedVirtualDom', () => {
 
   const result = GetExpandedVirtualDom.getExpandedVirtualDom(location)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       childCount: 2,
