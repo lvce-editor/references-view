@@ -9,7 +9,7 @@ test('initializEditorWorker - success', async () => {
   })
   await initializeEditorWorker()
   await EditorWorker.dispose()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker', expect.anything(), 'HandleMessagePort.handleMessagePort', 0],
   ])
 })

@@ -22,7 +22,7 @@ test('getLeafVirtualDom with highlighted text', () => {
 
   const result = GetLeafVirtualDom.getLeafVirtualDom(location)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TreeItem,
     'data-index': 0,
@@ -32,33 +32,33 @@ test('getLeafVirtualDom with highlighted text', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Label,
     'data-index': 0,
     type: VirtualDomElements.Div,
   })
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: 'const ',
     type: VirtualDomElements.Text,
   })
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Highlight,
     'data-index': 0,
     type: VirtualDomElements.Span,
   })
 
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 0,
     text: 'example',
     type: VirtualDomElements.Text,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 0,
     text: ' = "test"',
     type: VirtualDomElements.Text,
@@ -82,7 +82,7 @@ test('getLeafVirtualDom with empty line', () => {
 
   const result = GetLeafVirtualDom.getLeafVirtualDom(location)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TreeItem,
     'data-index': 1,
@@ -92,14 +92,14 @@ test('getLeafVirtualDom with empty line', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Label,
     'data-index': 1,
     type: VirtualDomElements.Div,
   })
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: '(empty line)',
     type: VirtualDomElements.Text,
@@ -124,7 +124,7 @@ test('getLeafVirtualDom with null lineText', () => {
 
   const result = GetLeafVirtualDom.getLeafVirtualDom(location)
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: '(empty line)',
     type: VirtualDomElements.Text,

@@ -8,7 +8,7 @@ test('getDisplayReferences with empty references', () => {
 
   const collapsedUris: readonly string[] = []
   const result = GetDisplayReferences.getDisplayReferences(references, [], collapsedUris)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getDisplayReferences with single reference', () => {
@@ -28,7 +28,7 @@ test('getDisplayReferences with single reference', () => {
   expect(result).toHaveLength(2)
 
   // Check file header
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     depth: 1,
     endOffset: 0,
     icon: '',
@@ -43,7 +43,7 @@ test('getDisplayReferences with single reference', () => {
   })
 
   // Check leaf reference
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',
@@ -81,7 +81,7 @@ test('getDisplayReferences with multiple references in same file', () => {
   expect(result).toHaveLength(3)
 
   // Check file header
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     depth: 1,
     endOffset: 0,
     icon: '',
@@ -96,7 +96,7 @@ test('getDisplayReferences with multiple references in same file', () => {
   })
 
   // Check first leaf reference
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',
@@ -111,7 +111,7 @@ test('getDisplayReferences with multiple references in same file', () => {
   })
 
   // Check second leaf reference
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',
@@ -149,7 +149,7 @@ test('getDisplayReferences with references from different files', () => {
   expect(result).toHaveLength(4)
 
   // Check first file header
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     depth: 1,
     endOffset: 0,
     icon: '',
@@ -164,7 +164,7 @@ test('getDisplayReferences with references from different files', () => {
   })
 
   // Check first leaf reference
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',
@@ -179,7 +179,7 @@ test('getDisplayReferences with references from different files', () => {
   })
 
   // Check second file header
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     depth: 1,
     endOffset: 0,
     icon: '',
@@ -194,7 +194,7 @@ test('getDisplayReferences with references from different files', () => {
   })
 
   // Check second leaf reference
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',
@@ -223,7 +223,7 @@ test('getDisplayReferences with startOffset and endOffset instead of column indi
 
   const result = GetDisplayReferences.getDisplayReferences(references, [''], collapsedUris)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     depth: 2,
     endOffset: 17,
     icon: '',
@@ -255,7 +255,7 @@ test('getDisplayReferences with fallback values in a subsequent reference', () =
 
   const result = GetDisplayReferences.getDisplayReferences(references, ['', ''], [])
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     depth: 2,
     endOffset: 17,
     icon: '',
@@ -282,7 +282,7 @@ test('getDisplayReferences with collapsed uri', () => {
 
   const result = GetDisplayReferences.getDisplayReferences(references, ['icon-file'], ['/path/to/file.ts'])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       depth: 1,
       endOffset: 0,
@@ -313,16 +313,16 @@ test('getDisplayReferences with empty lineText', () => {
 
   const result = GetDisplayReferences.getDisplayReferences(references, [''], collapsedUris)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     depth: 2,
-    endOffset: undefined,
+    endOffset: 0,
     icon: '',
     index: 1,
     lineText: '',
     name: '',
     posInSet: 1,
     setSize: 1,
-    startOffset: undefined,
+    startOffset: 0,
     type: LocationType.Leaf,
     uri: '',
   })
@@ -341,7 +341,7 @@ test('getDisplayReferences with missing lineText', () => {
 
   const result = GetDisplayReferences.getDisplayReferences(references, [''], collapsedUris)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',
@@ -370,7 +370,7 @@ test('getDisplayReferences with file path without extension', () => {
 
   const result = GetDisplayReferences.getDisplayReferences(references, [''], collapsedUris)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     depth: 1,
     endOffset: 0,
     icon: '',
@@ -399,7 +399,7 @@ test('getDisplayReferences with empty uri', () => {
 
   const result = GetDisplayReferences.getDisplayReferences(references, [''], collapsedUris)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     depth: 2,
     endOffset: 13,
     icon: '',

@@ -18,14 +18,14 @@ export const getDisplayReferences = (
     if (reference.uri === currentUri) {
       displayReferences.push({
         depth: 2,
-        endOffset: reference.endColumnIndex || reference.endOffset,
+        endOffset: reference.endColumnIndex ?? reference.endOffset,
         icon: '',
         index: index++,
         lineText: reference.lineText || '',
         name: '',
         posInSet: innerPosInSet++,
         setSize: 1,
-        startOffset: reference.startColumnIndex || reference.startOffset,
+        startOffset: reference.startColumnIndex ?? reference.startOffset,
         type: LocationType.Leaf,
         uri: '',
       })
@@ -52,14 +52,14 @@ export const getDisplayReferences = (
       if (!collapsedUris.includes(reference.uri)) {
         displayReferences.push({
           depth: 2,
-          endOffset: reference.endColumnIndex || reference.endOffset,
+          endOffset: reference.endColumnIndex ?? reference.endOffset,
           icon: '',
           index: index++,
           lineText: reference.lineText || '',
           name: '',
           posInSet: innerPosInSet++,
           setSize: 1,
-          startOffset: reference.startColumnIndex || reference.startOffset,
+          startOffset: reference.startColumnIndex ?? reference.startOffset,
           type: LocationType.Leaf,
           uri: '',
         })

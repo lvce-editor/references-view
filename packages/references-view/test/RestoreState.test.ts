@@ -9,7 +9,7 @@ test('restoreState should return RestoredState with focusedIndex from valid Save
 
   const result = restoreState(input)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: 5,
     languageId: '',
     offset: -1,
@@ -21,7 +21,7 @@ test('restoreState should return RestoredState with focusedIndex from valid Save
 test('restoreState should return RestoredState with default focusedIndex when input is null', () => {
   const result = restoreState(null)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
     languageId: '',
     offset: -1,
@@ -33,7 +33,7 @@ test('restoreState should return RestoredState with default focusedIndex when in
 test('restoreState should return RestoredState with default focusedIndex when input is undefined', () => {
   const result = restoreState(undefined)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
     languageId: '',
     offset: -1,
@@ -45,7 +45,7 @@ test('restoreState should return RestoredState with default focusedIndex when in
 test('restoreState should return RestoredState with default focusedIndex when input is not an object', () => {
   const result = restoreState('string')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
     languageId: '',
     offset: -1,
@@ -61,7 +61,7 @@ test('restoreState should return RestoredState with default focusedIndex when fo
 
   const result = restoreState(input)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
     languageId: '',
     offset: -1,
@@ -78,7 +78,7 @@ test('restoreState should return RestoredState with focusedIndex 0', () => {
 
   const result = restoreState(input)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: 0,
     languageId: '',
     offset: -1,
@@ -98,7 +98,7 @@ test('restoreState should use defaults for properties with invalid types', () =>
 
   const result = restoreState(input)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
     languageId: '',
     offset: -1,
@@ -122,7 +122,7 @@ test('restoreState should restore all supported saved state properties', () => {
 
   const result = restoreState(input)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: 3,
     languageId: 'typescript',
     offset: 24,
@@ -142,7 +142,7 @@ test('restoreState should use defaults for saved state properties with invalid t
 
   const result = restoreState(input)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: -1,
     languageId: '',
     offset: -1,

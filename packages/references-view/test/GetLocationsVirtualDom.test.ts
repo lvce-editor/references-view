@@ -12,7 +12,7 @@ test('getLocationsVirtualDom with empty locations', () => {
 
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'Viewlet Locations',
@@ -63,14 +63,14 @@ test('getLocationsVirtualDom with leaf location', () => {
 
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'Viewlet Locations',
     onMouseDown: 'handleClickReference',
     type: VirtualDomElements.Div,
   })
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: ClassNames.LocationsMessage,
     id: 'LocationsMessage',
@@ -78,13 +78,13 @@ test('getLocationsVirtualDom with leaf location', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     text: message,
     type: VirtualDomElements.Text,
   })
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     ariaDescribedBy: 'LocationsMessage',
     ariaLabel: LocationStrings.locations(),
     childCount: 1,
@@ -95,7 +95,7 @@ test('getLocationsVirtualDom with leaf location', () => {
   })
 
   // Check the leaf location structure
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TreeItem,
     'data-index': 0,
@@ -105,33 +105,33 @@ test('getLocationsVirtualDom with leaf location', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Label,
     'data-index': 0,
     type: VirtualDomElements.Div,
   })
 
-  expect(result[6]).toEqual({
+  expect(result[6]).toStrictEqual({
     childCount: 0,
     text: 'const ',
     type: VirtualDomElements.Text,
   })
 
-  expect(result[7]).toEqual({
+  expect(result[7]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Highlight,
     'data-index': 0,
     type: VirtualDomElements.Span,
   })
 
-  expect(result[8]).toEqual({
+  expect(result[8]).toStrictEqual({
     childCount: 0,
     text: 'example',
     type: VirtualDomElements.Text,
   })
 
-  expect(result[9]).toEqual({
+  expect(result[9]).toStrictEqual({
     childCount: 0,
     text: ' = "test"',
     type: VirtualDomElements.Text,
@@ -159,7 +159,7 @@ test('getLocationsVirtualDom with leaf location empty line', () => {
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
   // Check the leaf location structure for empty line
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TreeItem,
     'data-index': 0,
@@ -169,14 +169,14 @@ test('getLocationsVirtualDom with leaf location empty line', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Label,
     'data-index': 0,
     type: VirtualDomElements.Div,
   })
 
-  expect(result[6]).toEqual({
+  expect(result[6]).toStrictEqual({
     childCount: 0,
     text: '(empty line)',
     type: VirtualDomElements.Text,
@@ -204,7 +204,7 @@ test('getLocationsVirtualDom with collapsed location', () => {
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
   // Check the collapsed location structure
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     ariaExpanded: false,
     childCount: 1,
     className: ClassNames.TreeItem,
@@ -214,7 +214,7 @@ test('getLocationsVirtualDom with collapsed location', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 0,
     text: 'example.ts',
     type: VirtualDomElements.Text,
@@ -242,7 +242,7 @@ test('getLocationsVirtualDom with expanded location', () => {
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
   // Check the expanded location structure
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     ariaExpanded: true,
     childCount: 2,
     className: ClassNames.TreeItem,
@@ -253,13 +253,13 @@ test('getLocationsVirtualDom with expanded location', () => {
     type: VirtualDomElements.Div,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     className: ClassNames.FileIcon,
     src: 'file-icon.png',
     type: VirtualDomElements.Img,
   })
 
-  expect(result[6]).toEqual({
+  expect(result[6]).toStrictEqual({
     childCount: 0,
     text: 'example.ts',
     type: VirtualDomElements.Text,
@@ -312,7 +312,7 @@ test('getLocationsVirtualDom with multiple locations', () => {
 
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     ariaDescribedBy: 'LocationsMessage',
     ariaLabel: LocationStrings.locations(),
     childCount: 3,
@@ -347,7 +347,7 @@ test('getLocationsVirtualDom with unknown location type', () => {
   const result = GetLocationsVirtualDom.getLocationsVirtualDom(locations, message)
 
   // Should only have the container structure, no location nodes
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     ariaDescribedBy: 'LocationsMessage',
     ariaLabel: LocationStrings.locations(),
     childCount: 1,

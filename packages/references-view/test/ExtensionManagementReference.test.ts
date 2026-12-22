@@ -49,7 +49,7 @@ test('executeReferenceProvider2 includes the definition when querying references
     2,
   )
 
-  expect(invocations).toEqual([
+  expect(invocations).toStrictEqual([
     ['Extensions.activateByEvent', 'onReferences:typescript', '/assets', 2],
     [
       'Extensions.executeLanguageProvider',
@@ -77,7 +77,7 @@ test('executeReferenceProvider2 includes the definition when querying references
       position,
     ],
   ])
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     found: true,
     references: [
       { endColumnIndex: 11, endRowIndex: 0, startColumnIndex: 6, startRowIndex: 0, uri: 'file:///test.ts' },
@@ -105,7 +105,9 @@ test('executeReferenceProvider2 reports when no isolated provider is found', asy
   })
   ExtensionManagementWorker.set(mockRpc)
 
-  await expect(ExtensionManagementReference.executeReferenceProvider2('file:///test.ts', 'typescript', '', 0, {}, '/assets', 2)).resolves.toEqual({
+  await expect(
+    ExtensionManagementReference.executeReferenceProvider2('file:///test.ts', 'typescript', '', 0, {}, '/assets', 2),
+  ).resolves.toStrictEqual({
     found: false,
     references: [],
   })
@@ -134,7 +136,7 @@ test('executeReferenceProvider2 uses a definition when no reference provider exi
 
   await expect(
     ExtensionManagementReference.executeReferenceProvider2('file:///test.xyz', 'xyz', 'let x\nx', 6, { columnIndex: 0, rowIndex: 1 }, '/assets', 2),
-  ).resolves.toEqual({
+  ).resolves.toStrictEqual({
     found: true,
     references: [
       {
@@ -171,7 +173,7 @@ test('executeReferenceProvider2 invokes providers in the originating application
 
   await expect(
     ExtensionManagementReference.executeReferenceProvider2('memfs:///example.txt', 'plaintext', 'let x', 0, {}, '/assets', 2, 'preview'),
-  ).resolves.toEqual({
+  ).resolves.toStrictEqual({
     found: true,
     references: [
       {
@@ -186,7 +188,7 @@ test('executeReferenceProvider2 invokes providers in the originating application
     ],
   })
   expect(invocations).toHaveLength(4)
-  expect(invocations).toEqual(
+  expect(invocations).toStrictEqual(
     expect.arrayContaining([
       ['Extensions.invokeForApplication', 'preview', 'Extensions.activateByEvent', 'onReferences:plaintext', '/assets', 2],
       ['Extensions.invokeForApplication', 'preview', 'Extensions.activateByEvent', 'onDefinition:plaintext', '/assets', 2],
@@ -212,7 +214,7 @@ test('executeReferenceProvider2 preserves references when the definition is unav
   })
   ExtensionManagementWorker.set(mockRpc)
 
-  await expect(ExtensionManagementReference.executeReferenceProvider2('file:///test.xyz', 'xyz', '', 0, {}, '/assets', 2)).resolves.toEqual({
+  await expect(ExtensionManagementReference.executeReferenceProvider2('file:///test.xyz', 'xyz', '', 0, {}, '/assets', 2)).resolves.toStrictEqual({
     found: true,
     references: [{ id: 1, uri: 'file:///test.xyz' }],
   })

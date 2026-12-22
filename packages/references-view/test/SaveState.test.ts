@@ -25,7 +25,7 @@ test('saveState should return SavedState with message and focusedIndex from Refe
 
   const result: SavedState = saveState(id)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: 0,
     languageId: '',
     message: 'Test message',
@@ -50,7 +50,7 @@ test('saveState should return SavedState with empty message and focusedIndex whe
 
   const result: SavedState = saveState(id)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     focusedIndex: 5,
     languageId: '',
     message: '',

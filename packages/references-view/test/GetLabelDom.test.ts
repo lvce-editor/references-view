@@ -20,13 +20,13 @@ test('getLabelDom - empty line', () => {
   }
   const result = GetLabelDom.getLabelDom(location)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Label,
     'data-index': 0,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: '(empty line)',
     type: VirtualDomElements.Text,
@@ -49,29 +49,29 @@ test('getLabelDom - with highlight', () => {
   }
   const result = GetLabelDom.getLabelDom(location)
   expect(result).toHaveLength(5)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: ClassNames.Label,
     'data-index': 0,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'const test',
     type: VirtualDomElements.Text,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Highlight,
     'data-index': 0,
     type: VirtualDomElements.Span,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 0,
     text: ' = "h',
     type: VirtualDomElements.Text,
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 0,
     text: 'ello"',
     type: VirtualDomElements.Text,

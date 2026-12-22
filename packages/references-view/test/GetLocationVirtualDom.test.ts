@@ -22,7 +22,7 @@ test('getLocationVirtualDom with leaf type', () => {
 
   const result = GetLocationVirtualDom.getLocationVirtualDom(location)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.TreeItem,
     'data-index': 0,
@@ -50,7 +50,7 @@ test('getLocationVirtualDom with collapsed type', () => {
 
   const result = GetLocationVirtualDom.getLocationVirtualDom(location)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: false,
     childCount: 1,
     className: ClassNames.TreeItem,
@@ -78,7 +78,7 @@ test('getLocationVirtualDom with expanded type', () => {
 
   const result = GetLocationVirtualDom.getLocationVirtualDom(location)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: true,
     childCount: 2,
     className: ClassNames.TreeItem,
@@ -107,5 +107,5 @@ test('getLocationVirtualDom with unknown type', () => {
 
   const result = GetLocationVirtualDom.getLocationVirtualDom(location)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

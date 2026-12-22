@@ -13,7 +13,7 @@ test('diff2 returns empty array when states are equal', () => {
   const state = createDefaultState()
   ReferencesStates.set(uid, state, state)
   const result: readonly unknown[] = Diff2.diff2(uid)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff2 returns diff type when states are different', () => {
@@ -27,7 +27,7 @@ test('diff2 returns diff type when states are different', () => {
 
   const result: readonly unknown[] = Diff2.diff2(uid)
 
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff2 uses states from ReferencesStates', () => {
@@ -42,7 +42,7 @@ test('diff2 uses states from ReferencesStates', () => {
 
   const result: readonly unknown[] = Diff2.diff2(uid)
 
-  expect(result).toEqual([DiffType.RenderIncremental])
+  expect(result).toStrictEqual([DiffType.RenderIncremental])
 })
 
 test('diff2 updates the toolbar when only editor availability changes', () => {
@@ -51,5 +51,5 @@ test('diff2 updates the toolbar when only editor availability changes', () => {
   const newState = { ...oldState, editorFound: true }
   ReferencesStates.set(uid, oldState, newState)
 
-  expect(Diff2.diff2(uid)).toEqual([DiffType.RenderIncremental])
+  expect(Diff2.diff2(uid)).toStrictEqual([DiffType.RenderIncremental])
 })

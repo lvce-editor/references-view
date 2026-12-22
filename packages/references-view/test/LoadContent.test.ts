@@ -66,7 +66,7 @@ test('loadContent - loads references and updates state', async () => {
   const result: ReferencesState = await LoadContent.loadContent(initialState, {})
 
   expect(result.id).toBe(1)
-  expect(result.references).toEqual([
+  expect(result.references).toStrictEqual([
     {
       lineText: '',
       range: {
@@ -150,7 +150,7 @@ test('loadContent - handles empty references', async () => {
   const result: ReferencesState = await LoadContent.loadContent(initialState, {})
 
   expect(result.id).toBe(2)
-  expect(result.references).toEqual([])
+  expect(result.references).toStrictEqual([])
   expect(Array.isArray(result.displayReferences)).toBe(true)
   expect(result.displayReferences.length).toBe(0)
   expect(result.message).toBe('No Results')
@@ -402,7 +402,7 @@ test('loadContent - preserves existing state properties', async () => {
 
   expect(result.id).toBe(3)
   expect(result.focusedIndex).toBe(-1)
-  expect(result.references).toEqual([
+  expect(result.references).toStrictEqual([
     {
       lineText: '',
       range: {
@@ -493,7 +493,7 @@ test('loadContent - explains unsupported builtin views without reading or reques
     references: [],
     uri: 'process-explorer://',
   })
-  expect(result.displayReferences).toEqual([])
+  expect(result.displayReferences).toStrictEqual([])
 })
 
 test('loadContent - uses the active builtin URI when there is no text editor', async () => {
@@ -519,7 +519,7 @@ test('loadContent - uses the active builtin URI when there is no text editor', a
     references: [],
     uri: 'process-explorer://',
   })
-  expect(result.displayReferences).toEqual([])
+  expect(result.displayReferences).toStrictEqual([])
 })
 
 test('loadContent - reports when there is no active editor', async () => {
@@ -575,12 +575,12 @@ test('loads file references for the requested tab and current buffer without a c
 
   const result = await LoadContent.loadContent(createDefaultState(1), { language: 'typescript', uri }, 'fileReferences')
 
-  expect(invocations).toEqual([
+  expect(invocations).toStrictEqual([
     ['GetActiveEditor.getOpenTextDocument', uri],
     ['Extensions.activateByEvent', 'onFileReferences:typescript'],
     ['Extensions.executeLanguageProvider', 'file reference', 'provideFileReferences', { languageId: 'typescript', text, uri }],
     ['FileSystem.readFile', consumer],
   ])
   expect(result.message).toBe('1 result in 1 file')
-  expect(result.references).toEqual([{ ...reference, lineText: "import { unsavedValue } from './target.ts'" }])
+  expect(result.references).toStrictEqual([{ ...reference, lineText: "import { unsavedValue } from './target.ts'" }])
 })

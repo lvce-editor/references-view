@@ -12,7 +12,7 @@ test('renderItems returns an empty dom for the initial state', () => {
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setDom2', 2, []])
+  expect(result).toStrictEqual(['Viewlet.setDom2', 2, []])
 })
 
 test('renderItems returns correct ViewletCommand with empty state', () => {
@@ -21,7 +21,7 @@ test('renderItems returns correct ViewletCommand with empty state', () => {
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setDom2', 2, expect.any(Array)])
+  expect(result).toStrictEqual(['Viewlet.setDom2', 2, expect.any(Array)])
   expect(result[1]).toBe(2)
   expect(Array.isArray(result[2])).toBe(true)
 })
@@ -42,7 +42,7 @@ test('renderItems returns correct ViewletCommand with references', () => {
 
   const result = RenderItems.renderItems(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setDom2', 3, expect.any(Array)])
+  expect(result).toStrictEqual(['Viewlet.setDom2', 3, expect.any(Array)])
   expect(result[1]).toBe(3)
   expect(Array.isArray(result[2])).toBe(true)
 })
@@ -68,7 +68,7 @@ test('renderItems uses newState for rendering', () => {
   const result = RenderItems.renderItems(oldState, newState)
 
   expect(result[1]).toBe(2)
-  expect(result[2]).toEqual(
+  expect(result[2]).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({
         className: 'Viewlet Locations',
