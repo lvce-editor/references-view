@@ -17,9 +17,9 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   const referenceRow = items.nth(1)
   await expect(items).toHaveCount(2)
 
-  // act: right click a reference row
-  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- the context menu is only reachable through a pointer click
-  await referenceRow.click({ button: 'right' })
+  // act: right click a reference row. Locator.click is synthetic and sends no contextmenu event, so dispatch one
+  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- the contextmenu event is only produced by a real right click
+  await referenceRow.dispatchEvent('contextmenu', { bubbles: true, button: 2, cancelable: true })
 
   // assert: the row's entry comes first, followed by the header actions
   await expect(menu).toBeVisible()
