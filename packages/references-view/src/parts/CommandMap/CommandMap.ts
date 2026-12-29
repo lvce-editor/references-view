@@ -9,6 +9,7 @@ import * as FocusIndex from '../FocusIndex/FocusIndex.ts'
 import * as FocusLast from '../FocusLast/FocusLast.ts'
 import * as FocusNext from '../FocusNext/FocusNext.ts'
 import * as FocusPrevious from '../FocusPrevious/FocusPrevious.ts'
+import * as GetDisplayReference from '../GetDisplayReference/GetDisplayReference.ts'
 import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
 import { handleClickAction } from '../HandleClickAction/HandleClickAction.ts'
 import * as HandleClickReference from '../HandleClickReference/HandleClickReference.ts'
@@ -37,6 +38,7 @@ export const commandMap = {
   'References.focusNext': WrapCommand.wrapCommand(FocusNext.focusNext),
   'References.focusPrevious': WrapCommand.wrapCommand(FocusPrevious.focusPrevious),
   'References.getCommandIds': WrapCommand.getCommandIds,
+  'References.getDisplayReference': GetDisplayReference.getDisplayReference,
   'References.getKeyBindings': GetKeyBindings.getKeyBindings,
   'References.handleClickAction': WrapCommand.wrapCommand(handleClickAction),
   'References.handleClickReference': WrapCommand.wrapCommand(HandleClickReference.handleClickReference),
