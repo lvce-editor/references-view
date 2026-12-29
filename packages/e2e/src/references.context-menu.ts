@@ -1,8 +1,5 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-// Enable after the lvce-editor host that owns the References context menu entries ships in the dependency under test.
-export const skip = 1
-
 export const name = 'references.context-menu'
 
 export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main }) => {
@@ -15,17 +12,22 @@ export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locato
   await Editor.setCursor(0, 0)
   await Editor.findAllReferences()
   const items = Locator('.LocationList .TreeItem')
-  await expect(items).toHaveCount(2)
-
   const menu = Locator('.Menu')
-  const menuEntries = menu.locator('.MenuEntry')
-  const secondReference = items.nth(1)
+  const menuItems = menu.locator('.MenuItem')
+  const referenceRow = items.nth(1)
+  await expect(items).toHaveCount(2)
 
   // act: right click a reference row
   // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- the context menu is only reachable through a pointer click
-  await secondReference.click({ button: 'right' })
+  await referenceRow.click({ button: 'right' })
 
-  // assert
+  // assert: the row's entry comes first, followed by the header actions
   await expect(menu).toBeVisible()
-  await expect(menuEntries).not.toHaveCount(0)
+  await expect(menuItems).toHaveCount(3)
+  const openItem = menuItems.nth(0)
+  const collapseAllItem = menuItems.nth(1)
+  const clearItem = menuItems.nth(2)
+  await expect(openItem).toHaveText('Open')
+  await expect(collapseAllItem).toHaveText('Collapse All')
+  await expect(clearItem).toHaveText('Clear')
 }
