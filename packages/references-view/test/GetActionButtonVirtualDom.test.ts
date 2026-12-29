@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { AriaRoles, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ClassNames from '../src/parts/ClassNames/ClassNames.ts'
+import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getActionButtonVirtualDom } from '../src/parts/GetActionButtonVirtualDom/GetActionButtonVirtualDom.ts'
 
 test('getActionButtonVirtualDom uses an empty icon when the action has no icon', () => {
@@ -15,6 +16,7 @@ test('getActionButtonVirtualDom uses an empty icon when the action has no icon',
       childCount: 1,
       className: ClassNames.IconButton,
       'data-command': 'References.refresh',
+      onClick: DomEventListenerFunctions.HandleClickAction,
       title: 'Refresh',
       type: VirtualDomElements.Button,
     },
@@ -25,4 +27,16 @@ test('getActionButtonVirtualDom uses an empty icon when the action has no icon',
       type: VirtualDomElements.Div,
     },
   ])
+})
+
+test('getActionButtonVirtualDom passes disabled state to the button', () => {
+  const [button] = getActionButtonVirtualDom({
+    command: 'clear',
+    disabled: true,
+    icon: 'ClearAll',
+    id: 'Clear',
+    type: 0,
+  })
+
+  expect(button).toMatchObject({ 'data-command': 'clear', disabled: true, onClick: 'handleClickAction' })
 })

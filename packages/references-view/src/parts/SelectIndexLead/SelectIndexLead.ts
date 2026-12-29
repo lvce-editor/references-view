@@ -1,18 +1,20 @@
 import type { Reference } from '../Reference/Reference.ts'
 import type { ReferencesState } from '../ReferencesState/ReferencesState.ts'
-import * as LocationType from '../LocationType/LocationType.ts'
 import { openUri, setSelections } from '../RendererWorker/RendererWorker.ts'
 
 export const selectIndexLead = async (state: ReferencesState, index: number): Promise<ReferencesState> => {
   const { applicationId, displayReferences, references } = state
-  let referenceIndex = -1
-  for (let i = 0; i <= index; i++) {
-    if (displayReferences[i].type === LocationType.Leaf) {
-      referenceIndex++
-    }
+  // leaves directly follow their file row, so the leaf's position in its group is its offset from that row
+  let groupIndex = index
+  while (groupIndex >= 0 && displayReferences[groupIndex].depth !== 1) {
+    groupIndex--
   }
-  // referenceIndex stays -1 when no leaf precedes the index
-  const reference = references[referenceIndex] as Reference | undefined
+  if (groupIndex < 0) {
+    return state
+  }
+  const { uri } = displayReferences[groupIndex]
+  const leafPosition = index - groupIndex
+  const reference = references.filter((item) => item.uri === uri)[leafPosition - 1] as Reference | undefined
   if (!reference) {
     return state
   }

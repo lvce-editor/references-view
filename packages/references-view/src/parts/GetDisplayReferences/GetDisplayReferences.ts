@@ -3,67 +3,72 @@ import type { Reference } from '../Reference/Reference.ts'
 import * as GetName from '../GetBaseName/GetBaseName.ts'
 import * as LocationType from '../LocationType/LocationType.ts'
 
+interface ReferenceGroup {
+  readonly icon: string
+  readonly references: Reference[]
+}
+
+const groupByUri = (references: readonly Reference[], icons: readonly string[]): Map<string, ReferenceGroup> => {
+  const groups = new Map<string, ReferenceGroup>()
+  for (let i = 0; i < references.length; i++) {
+    const reference = references[i]
+    const group = groups.get(reference.uri)
+    if (group) {
+      group.references.push(reference)
+    } else {
+      groups.set(reference.uri, { icon: icons[i] ?? '', references: [reference] })
+    }
+  }
+  return groups
+}
+
+const getLeafDisplayReference = (reference: Reference, index: number, posInSet: number): DisplayReference => {
+  return {
+    depth: 2,
+    endOffset: reference.endColumnIndex ?? reference.endOffset,
+    icon: '',
+    index,
+    lineText: reference.lineText || '',
+    name: '',
+    posInSet,
+    setSize: 1,
+    startOffset: reference.startColumnIndex ?? reference.startOffset,
+    type: LocationType.Leaf,
+    uri: '',
+  }
+}
+
+// Every file gets exactly one group row, even when its references are not contiguous.
+// A collapsed file keeps its group row (type Collapsed) and emits no leaves.
 export const getDisplayReferences = (
   references: readonly Reference[],
   icons: readonly string[],
   collapsedUris: readonly string[],
 ): readonly DisplayReference[] => {
   const displayReferences: DisplayReference[] = []
-  let currentUri = ''
-  let outerPosInSet = 1
-  let innerPosInSet = 1
-  let fileCount = 0
   let index = 0
-  for (const reference of references) {
-    if (reference.uri === currentUri) {
-      displayReferences.push({
-        depth: 2,
-        endOffset: reference.endColumnIndex ?? reference.endOffset,
-        icon: '',
-        index: index++,
-        lineText: reference.lineText || '',
-        name: '',
-        posInSet: innerPosInSet++,
-        setSize: 1,
-        startOffset: reference.startColumnIndex ?? reference.startOffset,
-        type: LocationType.Leaf,
-        uri: '',
-      })
-    } else {
-      fileCount++
-      currentUri = reference.uri
-      innerPosInSet = 1
-      const name = GetName.getBaseName(reference.uri)
-      const relativeIndex = references.indexOf(reference)
-      const icon = icons[relativeIndex]
-      displayReferences.push({
-        depth: 1,
-        endOffset: 0,
-        icon,
-        index: index++,
-        lineText: '',
-        name,
-        posInSet: outerPosInSet++,
-        setSize: 1,
-        startOffset: 0,
-        type: LocationType.Expanded,
-        uri: reference.uri,
-      })
-      if (!collapsedUris.includes(reference.uri)) {
-        displayReferences.push({
-          depth: 2,
-          endOffset: reference.endColumnIndex ?? reference.endOffset,
-          icon: '',
-          index: index++,
-          lineText: reference.lineText || '',
-          name: '',
-          posInSet: innerPosInSet++,
-          setSize: 1,
-          startOffset: reference.startColumnIndex ?? reference.startOffset,
-          type: LocationType.Leaf,
-          uri: '',
-        })
-      }
+  let outerPosInSet = 1
+  for (const [uri, group] of groupByUri(references, icons)) {
+    const isCollapsed = collapsedUris.includes(uri)
+    displayReferences.push({
+      depth: 1,
+      endOffset: 0,
+      icon: group.icon,
+      index: index++,
+      lineText: '',
+      name: GetName.getBaseName(uri),
+      posInSet: outerPosInSet++,
+      setSize: 1,
+      startOffset: 0,
+      type: isCollapsed ? LocationType.Collapsed : LocationType.Expanded,
+      uri,
+    })
+    if (isCollapsed) {
+      continue
+    }
+    let innerPosInSet = 1
+    for (const reference of group.references) {
+      displayReferences.push(getLeafDisplayReference(reference, index++, innerPosInSet++))
     }
   }
   return displayReferences

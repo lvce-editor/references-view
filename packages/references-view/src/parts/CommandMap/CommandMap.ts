@@ -10,7 +10,9 @@ import * as FocusLast from '../FocusLast/FocusLast.ts'
 import * as FocusNext from '../FocusNext/FocusNext.ts'
 import * as FocusPrevious from '../FocusPrevious/FocusPrevious.ts'
 import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
+import { handleClickAction } from '../HandleClickAction/HandleClickAction.ts'
 import * as HandleClickReference from '../HandleClickReference/HandleClickReference.ts'
+import { handleContextMenu } from '../HandleContextMenu/HandleContextMenu.ts'
 import * as Initialize from '../Initialize/Initialize.ts'
 import * as LoadContent from '../LoadContent/LoadContent.ts'
 import * as WrapCommand from '../ReferencesStates/ReferencesStates.ts'
@@ -36,7 +38,9 @@ export const commandMap = {
   'References.focusPrevious': WrapCommand.wrapCommand(FocusPrevious.focusPrevious),
   'References.getCommandIds': WrapCommand.getCommandIds,
   'References.getKeyBindings': GetKeyBindings.getKeyBindings,
+  'References.handleClickAction': WrapCommand.wrapCommand(handleClickAction),
   'References.handleClickReference': WrapCommand.wrapCommand(HandleClickReference.handleClickReference),
+  'References.handleContextMenu': WrapCommand.wrapCommand(handleContextMenu),
   'References.initialize': Initialize.initialize,
   'References.loadContent': WrapCommand.wrapCommand(LoadContent.loadContent),
   'References.refresh': WrapCommand.wrapCommand(refresh),

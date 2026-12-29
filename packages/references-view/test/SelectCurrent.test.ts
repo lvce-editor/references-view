@@ -10,7 +10,7 @@ test('selectCurrent returns the same state when nothing is focused', async () =>
   expect(await selectCurrent(state)).toBe(state)
 })
 
-test('selectCurrent selects the focused reference', async () => {
+test('selectCurrent toggles the focused file group', async () => {
   const displayReference: DisplayReference = {
     depth: 1,
     endOffset: 0,
@@ -24,9 +24,14 @@ test('selectCurrent selects the focused reference', async () => {
     type: LocationType.Expanded,
     uri: 'file:///test.ts',
   }
-  const displayReferences = [displayReference]
-  const state: ReferencesState = { ...createDefaultState(), displayReferences, focusedIndex: 0 }
+  const state: ReferencesState = {
+    ...createDefaultState(),
+    displayReferences: [displayReference],
+    focusedIndex: 0,
+    references: [{ endColumnIndex: 1, lineText: 'x', startColumnIndex: 0, uri: 'file:///test.ts' }],
+  }
   const result = await selectCurrent(state)
   expect(result.focusedIndex).toBe(0)
-  expect(result.displayReferences).toBe(displayReferences)
+  expect(result.collapsedUris).toStrictEqual(['file:///test.ts'])
+  expect(result.displayReferences.map((item) => item.type)).toStrictEqual([LocationType.Collapsed])
 })

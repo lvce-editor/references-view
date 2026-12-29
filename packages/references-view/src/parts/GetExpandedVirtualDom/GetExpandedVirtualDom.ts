@@ -2,23 +2,15 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { AriaRoles, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { DisplayReference } from '../DisplayReference/DisplayReference.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
-import * as VirtualDomHelpers from '../VirtualDomHelpers/VirtualDomHelpers.ts'
+import * as GetFileRowChildren from '../GetFileRowChildren/GetFileRowChildren.ts'
 
 export const getExpandedVirtualDom = (location: DisplayReference): readonly VirtualDomNode[] => {
-  const { icon, index, name } = location
-  const fileIconDom: readonly VirtualDomNode[] = icon
-    ? [
-        {
-          className: ClassNames.FileIcon,
-          src: icon,
-          type: VirtualDomElements.Img,
-        },
-      ]
-    : []
+  const { index } = location
+  const children = GetFileRowChildren.getFileRowChildren(location, true)
   return [
     {
       ariaExpanded: true,
-      childCount: 1 + fileIconDom.length,
+      childCount: children.length,
       className: ClassNames.TreeItem,
       'data-index': index,
       id: `Reference-${index}`,
@@ -26,7 +18,6 @@ export const getExpandedVirtualDom = (location: DisplayReference): readonly Virt
       role: AriaRoles.TreeItem,
       type: VirtualDomElements.Div,
     },
-    ...fileIconDom,
-    VirtualDomHelpers.text(name),
+    ...children,
   ]
 }
