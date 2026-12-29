@@ -11,8 +11,13 @@ export const findFileReferencesNotSupported = (viewName: string): string => {
   })
 }
 
-export const noReferenceProviderRegistered = (): string => {
-  return I18nString.i18nString(UiStrings.NoReferenceProviderRegistered)
+export const noReferencesProviderFound = (languageId: string): string => {
+  if (!languageId) {
+    return I18nString.i18nString(UiStrings.NoReferencesProviderFound)
+  }
+  return I18nString.i18nString(UiStrings.NoReferencesProviderFoundForLanguage, {
+    PH1: languageId,
+  })
 }
 
 export const noImplementationsFound = (): string => {

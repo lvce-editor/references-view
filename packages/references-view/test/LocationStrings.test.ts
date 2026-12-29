@@ -1,5 +1,6 @@
 import { test, expect } from '@jest/globals'
 import {
+  noReferencesProviderFound,
   noResults,
   oneResultInOneFile,
   locations,
@@ -13,6 +14,14 @@ import {
 test('noResults should return correct string', () => {
   const result = noResults()
   expect(result).toBe('No Results')
+})
+
+test('noReferencesProviderFound should include the language id', () => {
+  expect(noReferencesProviderFound('json')).toBe('No references provider found for json files')
+})
+
+test('noReferencesProviderFound should omit an unknown language id', () => {
+  expect(noReferencesProviderFound('')).toBe('No references provider found')
 })
 
 test('oneResultInOneFile should return correct string', () => {
