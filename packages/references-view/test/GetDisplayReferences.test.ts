@@ -278,9 +278,15 @@ test('getDisplayReferences with collapsed uri', () => {
       startColumnIndex: 6,
       uri: '/path/to/file.ts',
     },
+    {
+      endColumnIndex: 9,
+      lineText: 'const second = "test"',
+      startColumnIndex: 6,
+      uri: '/path/to/file.ts',
+    },
   ]
 
-  const result = GetDisplayReferences.getDisplayReferences(references, ['icon-file'], ['/path/to/file.ts'])
+  const result = GetDisplayReferences.getDisplayReferences(references, ['icon-file', 'icon-file'], ['/path/to/file.ts'])
 
   expect(result).toStrictEqual([
     {
@@ -293,10 +299,38 @@ test('getDisplayReferences with collapsed uri', () => {
       posInSet: 1,
       setSize: 1,
       startOffset: 0,
-      type: LocationType.Expanded,
+      type: LocationType.Collapsed,
       uri: '/path/to/file.ts',
     },
   ])
+})
+
+test('getDisplayReferences hides leaves of every collapsed file and keeps the others', () => {
+  const references: readonly Reference[] = [
+    { endColumnIndex: 1, lineText: 'a1', startColumnIndex: 0, uri: '/a.ts' },
+    { endColumnIndex: 1, lineText: 'b1', startColumnIndex: 0, uri: '/b.ts' },
+    { endColumnIndex: 1, lineText: 'a2', startColumnIndex: 0, uri: '/a.ts' },
+  ]
+
+  const result = GetDisplayReferences.getDisplayReferences(references, ['', ''], ['/a.ts'])
+
+  expect(result.map((item) => [item.type, item.uri, item.lineText])).toStrictEqual([
+    [LocationType.Collapsed, '/a.ts', ''],
+    [LocationType.Expanded, '/b.ts', ''],
+    [LocationType.Leaf, '', 'b1'],
+  ])
+})
+
+test('getDisplayReferences keeps the icon of each file and falls back to an empty icon', () => {
+  const references: readonly Reference[] = [
+    { endColumnIndex: 1, lineText: 'a1', startColumnIndex: 0, uri: '/a.ts' },
+    { endColumnIndex: 1, lineText: 'b1', startColumnIndex: 0, uri: '/b.ts' },
+  ]
+
+  const result = GetDisplayReferences.getDisplayReferences(references, ['icon-a'], [])
+
+  expect(result[0]).toMatchObject({ icon: 'icon-a', uri: '/a.ts' })
+  expect(result[2]).toMatchObject({ icon: '', uri: '/b.ts' })
 })
 
 test('getDisplayReferences with empty lineText', () => {
@@ -395,26 +429,14 @@ test('getDisplayReferences with empty uri', () => {
     },
   ]
 
-  const collapsedUris: readonly string[] = []
+  const result = GetDisplayReferences.getDisplayReferences(references, [''], [])
 
-  const result = GetDisplayReferences.getDisplayReferences(references, [''], collapsedUris)
-
-  expect(result[0]).toStrictEqual({
-    depth: 2,
-    endOffset: 13,
-    icon: '',
-    index: 0,
-    lineText: 'const example = "test"',
-    name: '',
-    posInSet: 1,
-    setSize: 1,
-    startOffset: 6,
-    type: LocationType.Leaf,
-    uri: '',
-  })
+  expect(result).toHaveLength(2)
+  expect(result[0]).toMatchObject({ depth: 1, name: '', type: LocationType.Expanded, uri: '' })
+  expect(result[1]).toMatchObject({ depth: 2, index: 1, lineText: 'const example = "test"', type: LocationType.Leaf })
 })
 
-test('getDisplayReferences with complex file structure', () => {
+test('getDisplayReferences with complex file structure groups non-contiguous references under one file', () => {
   const references: readonly Reference[] = [
     {
       endColumnIndex: 13,
@@ -442,36 +464,17 @@ test('getDisplayReferences with complex file structure', () => {
     },
   ]
 
-  const collapsedUris: readonly string[] = []
+  const result = GetDisplayReferences.getDisplayReferences(references, ['', '', '', ''], [])
 
-  const result = GetDisplayReferences.getDisplayReferences(references, ['', '', '', ''], collapsedUris)
+  expect(result).toHaveLength(6)
 
-  expect(result).toHaveLength(7)
-
-  // First file header
-  expect(result[0].uri).toBe('/path/to/file1.ts')
-  expect(result[0].name).toBe('file1.ts')
-  expect(result[0].posInSet).toBe(1)
-
-  // First file references
-  expect(result[1].lineText).toBe('const example = "test"')
-  expect(result[1].posInSet).toBe(1)
-  expect(result[2].lineText).toBe('const another = "value"')
-  expect(result[2].posInSet).toBe(2)
-
-  // Second file header
-  expect(result[3].uri).toBe('/path/to/file2.ts')
-  expect(result[3].name).toBe('file2.ts')
-  expect(result[3].posInSet).toBe(2)
-
-  // Second file reference
-  expect(result[4].lineText).toBe('const third = "item"')
-  expect(result[4].posInSet).toBe(1)
-
-  // Back to first file (new header)
-  expect(result[5].uri).toBe('/path/to/file1.ts')
-  expect(result[5].name).toBe('file1.ts')
-  expect(result[5].posInSet).toBe(3)
-  expect(result[6].lineText).toBe('const fourth = "last"')
-  expect(result[6].posInSet).toBe(1)
+  // One header per file, in first-appearance order
+  expect(result[0]).toMatchObject({ name: 'file1.ts', posInSet: 1, type: LocationType.Expanded, uri: '/path/to/file1.ts' })
+  expect(result[1]).toMatchObject({ lineText: 'const example = "test"', posInSet: 1 })
+  expect(result[2]).toMatchObject({ lineText: 'const another = "value"', posInSet: 2 })
+  expect(result[3]).toMatchObject({ lineText: 'const fourth = "last"', posInSet: 3 })
+  expect(result[4]).toMatchObject({ name: 'file2.ts', posInSet: 2, type: LocationType.Expanded, uri: '/path/to/file2.ts' })
+  expect(result[5]).toMatchObject({ lineText: 'const third = "item"', posInSet: 1 })
+  expect(result.map((item) => item.index)).toStrictEqual([0, 1, 2, 3, 4, 5])
+  expect(result.filter((item) => item.depth === 1)).toHaveLength(2)
 })

@@ -25,7 +25,7 @@ test('getExpandedVirtualDom', () => {
   expect(result).toStrictEqual([
     {
       ariaExpanded: true,
-      childCount: 2,
+      childCount: 3,
       className: ClassNames.TreeItem,
       'data-index': 0,
       id: 'Reference-0',
@@ -34,7 +34,14 @@ test('getExpandedVirtualDom', () => {
       type: VirtualDomElements.Div,
     },
     {
+      childCount: 0,
+      className: 'Chevron MaskIconChevronDown',
+      'data-index': 0,
+      type: VirtualDomElements.Div,
+    },
+    {
       className: ClassNames.FileIcon,
+      'data-index': 0,
       src: 'file-icon.png',
       type: VirtualDomElements.Img,
     },
@@ -63,7 +70,7 @@ test('getExpandedVirtualDom does not render an empty file icon', () => {
 
   const result = GetExpandedVirtualDom.getExpandedVirtualDom(location)
 
-  expect(result[0].childCount).toBe(1)
-  expect(result).toHaveLength(2)
+  expect(result[0].childCount).toBe(2)
+  expect(result).toHaveLength(3)
   expect(result.some((node) => node.className === ClassNames.FileIcon)).toBe(false)
 })

@@ -52,7 +52,7 @@ test('getLocationVirtualDom with collapsed type', () => {
 
   expect(result[0]).toStrictEqual({
     ariaExpanded: false,
-    childCount: 1,
+    childCount: 3,
     className: ClassNames.TreeItem,
     'data-index': 0,
     id: 'Reference-0',
@@ -80,7 +80,7 @@ test('getLocationVirtualDom with expanded type', () => {
 
   expect(result[0]).toStrictEqual({
     ariaExpanded: true,
-    childCount: 2,
+    childCount: 3,
     className: ClassNames.TreeItem,
     'data-index': 0,
     id: 'Reference-0',

@@ -16,7 +16,9 @@ test('getLocationsVirtualDom with empty locations', () => {
     {
       childCount: 2,
       className: 'Viewlet Locations',
-      onMouseDown: 'handleClickReference',
+      onClick: 'handleClickReference',
+      onContextMenu: 'handleContextMenu',
+      role: 'none',
       type: VirtualDomElements.Div,
     },
     {
@@ -66,7 +68,9 @@ test('getLocationsVirtualDom with leaf location', () => {
   expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'Viewlet Locations',
-    onMouseDown: 'handleClickReference',
+    onClick: 'handleClickReference',
+    onContextMenu: 'handleContextMenu',
+    role: 'none',
     type: VirtualDomElements.Div,
   })
 
@@ -206,7 +210,7 @@ test('getLocationsVirtualDom with collapsed location', () => {
   // Check the collapsed location structure
   expect(result[4]).toStrictEqual({
     ariaExpanded: false,
-    childCount: 1,
+    childCount: 3,
     className: ClassNames.TreeItem,
     'data-index': 0,
     id: 'Reference-0',
@@ -215,6 +219,20 @@ test('getLocationsVirtualDom with collapsed location', () => {
   })
 
   expect(result[5]).toStrictEqual({
+    childCount: 0,
+    className: 'Chevron MaskIconChevronRight',
+    'data-index': 0,
+    type: VirtualDomElements.Div,
+  })
+
+  expect(result[6]).toStrictEqual({
+    className: ClassNames.FileIcon,
+    'data-index': 0,
+    src: 'file-icon.png',
+    type: VirtualDomElements.Img,
+  })
+
+  expect(result[7]).toStrictEqual({
     childCount: 0,
     text: 'example.ts',
     type: VirtualDomElements.Text,
@@ -244,7 +262,7 @@ test('getLocationsVirtualDom with expanded location', () => {
   // Check the expanded location structure
   expect(result[4]).toStrictEqual({
     ariaExpanded: true,
-    childCount: 2,
+    childCount: 3,
     className: ClassNames.TreeItem,
     'data-index': 0,
     id: 'Reference-0',
@@ -254,12 +272,20 @@ test('getLocationsVirtualDom with expanded location', () => {
   })
 
   expect(result[5]).toStrictEqual({
+    childCount: 0,
+    className: 'Chevron MaskIconChevronDown',
+    'data-index': 0,
+    type: VirtualDomElements.Div,
+  })
+
+  expect(result[6]).toStrictEqual({
     className: ClassNames.FileIcon,
+    'data-index': 0,
     src: 'file-icon.png',
     type: VirtualDomElements.Img,
   })
 
-  expect(result[6]).toStrictEqual({
+  expect(result[7]).toStrictEqual({
     childCount: 0,
     text: 'example.ts',
     type: VirtualDomElements.Text,

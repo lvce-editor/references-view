@@ -11,7 +11,10 @@ import * as VirtualDomHelpers from '../VirtualDomHelpers/VirtualDomHelpers.ts'
 const locationsNode: VirtualDomNode = {
   childCount: 2,
   className: mergeClassNames('Viewlet', 'Locations'),
-  onMouseDown: DomEventListenerFunctions.HandleClickReference,
+  // click (primary button only) rather than mousedown, so right-click does not toggle a file row
+  onClick: DomEventListenerFunctions.HandleClickReference,
+  onContextMenu: DomEventListenerFunctions.HandleContextMenu,
+  role: AriaRoles.None,
   type: VirtualDomElements.Div,
 }
 
