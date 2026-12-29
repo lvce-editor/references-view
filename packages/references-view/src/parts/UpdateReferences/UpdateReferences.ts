@@ -9,6 +9,23 @@ import * as References from '../References/References.ts'
 import * as RendererWorker from '../RendererWorker/RendererWorker.ts'
 import { requestFileIcons } from '../RequestFileIcons/RequestFileIcons.ts'
 
+type ProviderResult = Awaited<ReturnType<typeof References.getReferences2>>
+
+const isNoReferenceProviderError = (error: unknown): boolean => {
+  return String(error).includes('No reference provider found')
+}
+
+const withMissingProvider = async (promise: Promise<ProviderResult>): Promise<ProviderResult> => {
+  try {
+    return await promise
+  } catch (error) {
+    if (isNoReferenceProviderError(error)) {
+      return { found: false, references: [] }
+    }
+    throw error instanceof Error ? error : new Error(String(error))
+  }
+}
+
 export const updateReferences = async (
   state: ReferencesState,
   uri: string,
@@ -33,9 +50,11 @@ export const updateReferences = async (
     }
   }
   const { assetDir, platform } = state
-  const providerResult = fileReferences
-    ? await References.getFileReferences(uri, languageId, text, assetDir, platform, applicationId)
-    : await References.getReferences2(uri, languageId, text, offset, position, assetDir, platform, applicationId)
+  const providerResult = await withMissingProvider(
+    fileReferences
+      ? References.getFileReferences(uri, languageId, text, assetDir, platform, applicationId)
+      : References.getReferences2(uri, languageId, text, offset, position, assetDir, platform, applicationId),
+  )
   const { references } = providerResult
   const icons = await requestFileIcons(references)
   const collapsedUris: readonly string[] = []
@@ -43,7 +62,7 @@ export const updateReferences = async (
   const fileCount = GetReferencesFileCount.getFileCount(references)
   const message = providerResult.found
     ? GetReferencesMessage.getMessage(references.length, fileCount)
-    : LocationStrings.noReferenceProviderRegistered()
+    : LocationStrings.noReferencesProviderFound(languageId)
   return {
     // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,

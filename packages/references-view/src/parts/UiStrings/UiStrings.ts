@@ -1,6 +1,7 @@
 export const NoResults = 'No Results'
 export const FindFileReferencesNotSupported = "Find file references isn't supported for {PH1}."
-export const NoReferenceProviderRegistered = 'No Result (no reference provider registered)'
+export const NoReferencesProviderFound = 'No references provider found'
+export const NoReferencesProviderFoundForLanguage = 'No references provider found for {PH1} files'
 export const NoImplementationsFound = 'No implementations found'
 export const OneResultInOneFile = '1 result in 1 file'
 export const ManyResultsInOneFile = '{PH1} results in 1 file'

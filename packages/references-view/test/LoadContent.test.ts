@@ -255,7 +255,7 @@ test('loadContent - explains when no reference provider is registered', async ()
   expect(result).toMatchObject({
     displayReferences: [],
     initial: false,
-    message: 'No Result (no reference provider registered)',
+    message: 'No references provider found for test files',
     references: [],
   })
 })
@@ -301,7 +301,7 @@ test('loadContent - explains a legacy no reference provider error', async () => 
 
   expect(result).toMatchObject({
     initial: false,
-    message: 'No Result (no reference provider registered)',
+    message: 'No references provider found for test files',
   })
 })
 
@@ -462,6 +462,43 @@ test('loadContent - restores references for a saved file', async () => {
     offset: 3,
     references: [],
     uri: 'file:///test.ts',
+  })
+})
+
+test('loadContent - names the language of a restored file without a reference provider', async () => {
+  const mockRpc = createTestRpc({
+    invoke: (method: string) => {
+      if (method === 'Extensions.activateByEvent') {
+        return { error: undefined, hasActivatedExtensions: false }
+      }
+      if (method === 'Extensions.executeLanguageProvider') {
+        return { found: false }
+      }
+      if (method === 'IconTheme.getIcons') {
+        return []
+      }
+      if (method === 'FileSystem.readFile') {
+        return '{}'
+      }
+      throw new Error(`unexpected method ${method}`)
+    },
+  })
+  RendererWorker.set(mockRpc)
+  ExtensionManagementWorker.set(mockRpc)
+
+  const result = await LoadContent.loadContent(createDefaultState(4), {
+    focusedIndex: -1,
+    languageId: 'json',
+    message: '',
+    offset: 0,
+    uri: 'file:///settings.json',
+  })
+
+  expect(result).toMatchObject({
+    languageId: 'json',
+    message: 'No references provider found for json files',
+    references: [],
+    uri: 'file:///settings.json',
   })
 })
 

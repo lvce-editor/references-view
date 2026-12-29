@@ -29,5 +29,5 @@ add(1,2)
   const viewletLocations = Locator('.Locations')
   await expect(viewletLocations).toBeVisible()
   const viewletReferencesMessage = Locator('.LocationsMessage')
-  await expect(viewletReferencesMessage).toHaveText('No Result (no reference provider registered)')
+  await expect(viewletReferencesMessage).toHaveText('No references provider found for xyz files')
 }
