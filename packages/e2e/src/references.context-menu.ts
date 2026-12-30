@@ -1,31 +1,40 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-// Enable after the lvce-editor host that owns the References context menu entries ships in the dependency under test.
-export const skip = 1
-
 export const name = 'references.context-menu'
 
-export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Command, ContextMenu, Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.reference-provider-advanced').toString()
   await Extension.addWebExtension(url)
   const tmpDir = await FileSystem.getTmpDir()
-  await FileSystem.writeFile(`${tmpDir}/clear-results.xyz`, 'const value = 1\n')
-  await Main.openUri(`${tmpDir}/clear-results.xyz`)
+  await FileSystem.writeFile(`${tmpDir}/multiple-files.xyz`, 'first()\n')
+  await FileSystem.writeFile(`${tmpDir}/other.xyz`, 'second()\n')
+  await Main.openUri(`${tmpDir}/multiple-files.xyz`)
   await Editor.setCursor(0, 0)
   await Editor.findAllReferences()
   const items = Locator('.LocationList .TreeItem')
-  await expect(items).toHaveCount(2)
+  await expect(items).toHaveCount(4)
 
-  const menu = Locator('.Menu')
-  const menuEntries = menu.locator('.MenuEntry')
-  const secondReference = items.nth(1)
-
-  // act: right click a reference row
-  // eslint-disable-next-line e2e/no-direct-click, @typescript-eslint/no-deprecated -- the context menu is only reachable through a pointer click
-  await secondReference.click({ button: 'right' })
+  // act: open the context menu for the reference row. Locator.click({ button: 'right' }) is synthetic
+  // and sends no contextmenu event, so the menu is opened through the host command with explicit coordinates.
+  await Command.execute('References.handleContextMenu', '1', 100, 100)
 
   // assert
+  const menu = Locator('.Menu')
+  const menuEntries = menu.locator('.MenuEntry')
   await expect(menu).toBeVisible()
-  await expect(menuEntries).not.toHaveCount(0)
+  const openEntry = menuEntries.nth(0)
+  const collapseAllEntry = menuEntries.nth(1)
+  const clearEntry = menuEntries.nth(2)
+  await expect(menuEntries).toHaveCount(3)
+  await expect(openEntry).toHaveText('Open')
+  await expect(collapseAllEntry).toHaveText('Collapse All')
+  await expect(clearEntry).toHaveText('Clear')
+
+  // act: choosing Clear from the menu removes the references
+  await ContextMenu.selectItem('Clear')
+
+  // assert
+  const message = Locator('.LocationsMessage')
+  await expect(message).toHaveText('No Results')
 }
