@@ -21,7 +21,7 @@ export const test: Test = async ({ Command, ContextMenu, Editor, expect, Extensi
 
   // assert
   const menu = Locator('.Menu')
-  const menuEntries = menu.locator('.MenuEntry')
+  const menuEntries = menu.locator('.MenuItem')
   await expect(menu).toBeVisible()
   const openEntry = menuEntries.nth(0)
   const collapseAllEntry = menuEntries.nth(1)
