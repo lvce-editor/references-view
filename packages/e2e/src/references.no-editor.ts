@@ -21,7 +21,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
 
   // Reopening References with an editor enables actions even with no results.
   const url = import.meta.resolve('../.tmp/sample.reference-provider-no-results').toString()
-  await Extension.addWebExtension(url)
+  await using _extension = await Extension.addWebExtension(url)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, 'const value = 1')
   await Command.execute('Layout.openSideBarViewlet', 'Explorer')

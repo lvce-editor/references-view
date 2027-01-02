@@ -5,7 +5,7 @@ export const name = 'references.context-menu'
 export const test: Test = async ({ Command, ContextMenu, Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.reference-provider-advanced').toString()
-  await Extension.addWebExtension(url)
+  await using _extension = await Extension.addWebExtension(url)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/multiple-files.xyz`, 'first()\n')
   await FileSystem.writeFile(`${tmpDir}/other.xyz`, 'second()\n')

@@ -5,7 +5,7 @@ export const name = 'references.definition-provider'
 export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.definition-provider-only').toString()
-  await Extension.addWebExtension(url)
+  await using _extension = await Extension.addWebExtension(url)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.xyz`, 'let add = () => {}\n\nadd(1, 2)\n')
   await Main.openUri(`${tmpDir}/test.xyz`)

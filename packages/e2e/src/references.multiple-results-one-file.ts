@@ -5,7 +5,7 @@ export const name = 'references.multiple-results-one-file'
 export const test: Test = async ({ Editor, expect, Extension, FileSystem, Locator, Main }) => {
   // arrange
   const url = import.meta.resolve('../.tmp/sample.reference-provider-advanced').toString()
-  await Extension.addWebExtension(url)
+  await using _extension = await Extension.addWebExtension(url)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/multiple-results.xyz`, 'first()\nsecond()\n')
   await Main.openUri(`${tmpDir}/multiple-results.xyz`)
